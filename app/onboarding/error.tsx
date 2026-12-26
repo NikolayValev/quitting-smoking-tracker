@@ -1,5 +1,6 @@
 "use client"
 
+import { SkyScreen } from "@/components/sky"
 import { useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -17,8 +18,8 @@ export default function OnboardingError({
   }, [error])
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6">
-      <Card className="w-full max-w-md">
+    <SkyScreen>
+      <Card className="bg-background w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle>Setup Error</CardTitle>
           <CardDescription>Something went wrong during setup. Please try again.</CardDescription>
@@ -32,6 +33,6 @@ export default function OnboardingError({
           </Button>
         </CardContent>
       </Card>
-    </div>
+    </SkyScreen>
   )
 }

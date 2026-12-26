@@ -104,8 +104,8 @@ export function NotificationSettings() {
   const iosNeedsInstall = platform === "ios" && mode === "browser"
 
   return (
-    <section className="mt-8 rounded-xl border border-border/60 p-5">
-      <h2 className="text-base font-medium">
+    <section className="mt-6 rounded-2xl bg-card p-5">
+      <h2 className="text-lg font-bold tracking-tight">
         {pushConfigured ? "Alerts on this device" : "Install the app"}
       </h2>
 

@@ -14,6 +14,7 @@ import { DailyLogDialog } from "@/components/daily-log-dialog"
 import { Button } from "@/components/ui/button"
 import { PlusCircle } from "lucide-react"
 import type { UserSettings } from "@/lib/user-settings"
+import { Ground, Sky } from "@/components/sky"
 import { InvitePanel } from "@/components/invite-panel"
 import { wellnessTips } from "@/lib/data/wellness-tips"
 import { motivationalQuotes } from "@/lib/data/motivational-quotes"
@@ -166,8 +167,8 @@ const CANNABIS_SETTINGS: UserSettings = {
 const BOTH_SETTINGS: UserSettings = { ...SETTINGS, quitting: "both", sessionsPerDay: 2 }
 
 const logToday = (
-  <Button className="shrink-0 gap-1.5">
-    <PlusCircle className="h-4 w-4" />
+  <Button variant="sky" className="shrink-0">
+    <PlusCircle aria-hidden />
     Log today
   </Button>
 )
@@ -354,22 +355,30 @@ const SCREENS = {
   "buddies-invite": {
     title: "Buddies, invite created",
     render: () => (
-      <main className="container mx-auto max-w-2xl px-4 py-12">
-        <h1 className="text-3xl font-semibold tracking-tight">Buddies</h1>
+      <main>
+        <Sky size="short">
+          <h1 className="text-4xl font-bold tracking-tight">Buddies</h1>
+        </Sky>
+        <Ground>
         <InvitePanel code="7KQ2MBXN4TVCJ3HRGPWD" origin="https://smoking.nikolayvalev.com" />
+        </Ground>
       </main>
     ),
   },
   "buddies-invite-sponsor": {
     title: "Buddies, sponsor invite created",
     render: () => (
-      <main className="container mx-auto max-w-2xl px-4 py-12">
-        <h1 className="text-3xl font-semibold tracking-tight">Buddies</h1>
+      <main>
+        <Sky size="short">
+          <h1 className="text-4xl font-bold tracking-tight">Buddies</h1>
+        </Sky>
+        <Ground>
         <InvitePanel
           code="7KQ2MBXN4TVCJ3HRGPWD"
           origin="https://smoking.nikolayvalev.com"
           role="sponsor"
         />
+        </Ground>
       </main>
     ),
   },
@@ -430,7 +439,7 @@ export default async function DevPreviewPage({
   const chrome = (entry as { chrome?: boolean }).chrome !== false
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-svh bg-background">
       {chrome && (
         <AppHeader
           currentPage={

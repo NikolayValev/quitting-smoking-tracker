@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { UserButton } from "@clerk/nextjs"
 import { Logo } from "@/components/logo"
-import { MobileNav } from "@/components/mobile-nav"
+import { TabBar } from "@/components/tab-bar"
 import { NAV_ITEMS, type NavKey } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 
@@ -9,18 +9,29 @@ type AppHeaderProps = {
   currentPage?: NavKey
 }
 
+/**
+ * The top of the sky, with the navigation in it.
+ *
+ * Its colour is the colour the sky below starts from, so the two read as one.
+ * The craving screen is at dusk, so its header is too.
+ */
 export function AppHeader({ currentPage }: AppHeaderProps) {
   return (
-    <header className="sticky top-0 z-20 border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="container mx-auto flex h-14 items-center gap-4 px-4">
-        <Link href="/dashboard" aria-label="SmokeFree home" className="shrink-0">
-          <Logo />
-        </Link>
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-20 pt-[env(safe-area-inset-top)] text-white",
+          currentPage === "wellness" ? "bg-dusk-top" : "bg-sky-top",
+        )}
+      >
+        <div className="shell flex h-16 items-center gap-6 [--ring:white]">
+          <Link href="/dashboard" aria-label="SmokeFree home" className="flex h-11 shrink-0 items-center">
+            <Logo />
+          </Link>
 
-        {/* Below `sm` this is replaced by MobileNav, not dropped. */}
-        <nav className="hidden flex-1 items-center gap-1 sm:flex">
-          {NAV_ITEMS.filter((item) => item.key !== "account").map(
-            ({ key, href, label, icon: Icon }) => {
+          {/* Below `sm` this is replaced by TabBar, not dropped. */}
+          <nav aria-label="Main" className="hidden flex-1 items-center gap-1 sm:flex">
+            {NAV_ITEMS.map(({ key, href, label }) => {
               const active = currentPage === key
               return (
                 <Link
@@ -28,37 +39,22 @@ export function AppHeader({ currentPage }: AppHeaderProps) {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors",
-                    active
-                      ? "bg-primary/10 font-medium text-primary"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                    "flex h-10 items-center rounded-full px-3 text-base font-medium transition-colors md:px-4",
+                    active ? "bg-white font-semibold text-dusk-ink" : "hover:bg-white/15",
                   )}
                 >
-                  <Icon className="h-3.5 w-3.5" />
                   {label}
                 </Link>
               )
-            },
-          )}
-        </nav>
+            })}
+          </nav>
 
-        <div className="ml-auto flex items-center gap-1 sm:ml-0">
-          <Link
-            href="/account"
-            aria-current={currentPage === "account" ? "page" : undefined}
-            className={cn(
-              "hidden rounded-full px-3 py-1.5 text-sm transition-colors sm:block",
-              currentPage === "account"
-                ? "bg-primary/10 font-medium text-primary"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            Account
-          </Link>
-          <UserButton />
-          <MobileNav currentPage={currentPage} />
+          <div className="ml-auto flex items-center">
+            <UserButton />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <TabBar currentPage={currentPage} />
+    </>
   )
 }

@@ -10,12 +10,12 @@ import { TipCategory } from "@/components/tip-category"
 export function DailyTip({ tip }: { tip: WellnessTip }) {
   return (
     <section>
-      <h2 className="text-sm font-medium text-muted-foreground">Today&rsquo;s tip</h2>
+      <h2 className="text-2xl font-bold tracking-tight">Today&rsquo;s tip</h2>
       <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-        <h3 className="text-xl font-medium tracking-tight text-balance">{tip.title}</h3>
+        <h3 className="text-lg font-bold tracking-tight text-balance">{tip.title}</h3>
         <TipCategory category={tip.category} />
       </div>
-      <p className="mt-2 max-w-[62ch] text-muted-foreground">{tip.description}</p>
+      <p className="mt-1 max-w-[62ch] text-muted-foreground">{tip.description}</p>
     </section>
   )
 }

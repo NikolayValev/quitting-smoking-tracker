@@ -1,8 +1,10 @@
 import type { ReactNode } from "react"
 import { CheckCircle2 } from "lucide-react"
 import { JourneyChart, type JourneyPoint } from "@/components/journey-chart"
+import { Ground, Sky } from "@/components/sky"
 import { CheckInActions } from "@/components/check-in-actions"
 import { deriveDashboardStats } from "@/lib/dashboard-stats"
+import { cn } from "@/lib/utils"
 import {
   COUNT_FIELD,
   SUBSTANCE_COPY,
@@ -60,6 +62,9 @@ function toRows(entries: JourneyEntry[]): Row[] {
       : row,
   )
 }
+
+/** Rows to list before folding the rest away. */
+const SHOWN = 8
 
 const shortDate = (d: Date) =>
   d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })
@@ -128,77 +133,128 @@ export function JourneyView({
   }))
   const started = at(entries[entries.length - 1])
 
+  const rows = toRows(entries)
+  const cleanDays = entries.filter(isClean).length
+
   // The page container lives here rather than in each route: it was duplicated
   // in two callers and the preview, and the preview had it wrong.
   return (
-    <main className="container mx-auto max-w-3xl px-4 py-12 sm:py-16">
-      <section className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-5xl font-semibold tracking-tight sm:text-6xl">
-            {stats.smokeFreeDays > 0 ? stats.smokeFreeDays.toLocaleString("en-GB") : "—"}
-            <span className="ml-3 align-baseline text-xl font-normal text-muted-foreground sm:text-2xl">
-              days {label}
-            </span>
-          </h1>
-          {intro && <div className="mt-4 max-w-[58ch] text-muted-foreground">{intro}</div>}
-        </div>
-        {action}
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-sm font-medium text-muted-foreground">
-          {quitting === "both"
-            ? "Cigarettes, and times using cannabis, each day"
-            : quitting === "cannabis"
-              ? "Times using cannabis a day"
-              : "Cigarettes a day"}
-        </h2>
-        <div className="mt-3">
-          <JourneyChart
-            data={chartData}
-            series={substances.map((s) => COUNT_FIELD[s])}
-            quitAt={stats.quitDate ? stats.quitDate.getTime() : null}
-            // Short: the label sits on the chart near its right-hand edge.
-            quitLabel={quitting === "both" ? "Streak starts" : `First ${label} day`}
-          />
-        </div>
-      </section>
-
-      <section className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-border/60 pt-6 sm:grid-cols-3">
-        <div>
-          <dt className="text-sm text-muted-foreground">Started</dt>
-          <dd className="mt-1 text-base font-medium">{longDate(started)}</dd>
-        </div>
-        <div>
-          <dt className="text-sm text-muted-foreground">Check-ins</dt>
-          <dd className="mt-1 text-base font-medium">{entries.length}</dd>
-        </div>
-        {peaks.map(({ substance, peak }) => (
-          <div key={substance}>
-            <dt className="text-sm text-muted-foreground">
-              {substances.length > 1 ? `Most in a day, ${SUBSTANCE_COPY[substance].name.toLowerCase()}` : "Most in a day"}
-            </dt>
-            <dd className="mt-1 text-base font-medium">{peak}</dd>
+    <main>
+      <Sky clearDays={Math.max(cleanDays, stats.smokeFreeDays)}>
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <h1 className="flex flex-wrap items-baseline gap-x-4">
+              <span className="text-7xl leading-none font-bold tracking-tighter sm:text-8xl">
+                {stats.smokeFreeDays > 0 ? stats.smokeFreeDays.toLocaleString("en-GB") : "—"}
+              </span>
+              <span className="text-2xl font-semibold tracking-tight">days {label}</span>
+            </h1>
+            {intro && <div className="mt-4 max-w-[48ch] text-lg">{intro}</div>}
           </div>
-        ))}
-      </section>
+          {action}
+        </div>
+      </Sky>
 
-      {cravings}
+      <Ground>
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight">
+            {quitting === "both"
+              ? "Cigarettes, and times using cannabis, each day"
+              : quitting === "cannabis"
+                ? "Times using cannabis a day"
+                : "Cigarettes a day"}
+          </h2>
+          <div className="mt-5">
+            <JourneyChart
+              data={chartData}
+              series={substances.map((s) => COUNT_FIELD[s])}
+              quitAt={stats.quitDate ? stats.quitDate.getTime() : null}
+              quitLabel={quitting === "both" ? "Streak starts" : `First ${label} day`}
+            />
+          </div>
+        </section>
 
-      <section className="mt-12">
-        <h2 className="text-sm font-medium text-muted-foreground">Check-ins</h2>
+        <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
+          <div>
+            <dt className="text-sm font-medium">Started</dt>
+            <dd className="mt-1 text-2xl font-bold tracking-tight">{longDate(started)}</dd>
+          </div>
+          <div>
+            <dt className="text-sm font-medium">Check-ins</dt>
+            <dd className="mt-1 text-2xl font-bold tracking-tight">{entries.length}</dd>
+          </div>
+          {peaks.map(({ substance, peak }) => (
+            <div key={substance}>
+              <dt className="text-sm font-medium">
+                {substances.length > 1 ? `Most in a day, ${SUBSTANCE_COPY[substance].name.toLowerCase()}` : "Most in a day"}
+              </dt>
+              <dd className="mt-1 text-2xl font-bold tracking-tight">{peak}</dd>
+            </div>
+          ))}
+        </dl>
 
-        {/* A continuous spine rather than a fixed-height scroller. The old card
-            capped this at 560px and produced a second scrollbar inside the
-            page, which is awkward on a phone and hid most of the history. */}
-        <ol className="mt-4">
-          {toRows(entries).map((row, i, all) => {
+        {/* Cravings come first in the source, so on a phone a long history does
+            not bury them; on a wide screen they sit beside it. */}
+        <div className={cn("mt-14 grid gap-x-16 gap-y-14", cravings && "lg:grid-cols-[minmax(0,1fr)_25rem]")}>
+          {cravings && <div className="space-y-14 lg:order-last">{cravings}</div>}
+
+          <section>
+            <h2 className="text-2xl font-bold tracking-tight">Check-ins</h2>
+            <CheckInList
+              rows={rows.slice(0, SHOWN)}
+              label={label}
+              quitting={quitting}
+              quitDate={stats.quitDate}
+              editable={editable}
+            />
+            {rows.length > SHOWN && (
+              <details className="group">
+                <summary className="mt-4 flex min-h-11 cursor-pointer list-none items-center font-semibold text-primary [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">Show {rows.length - SHOWN} earlier</span>
+                  <span className="hidden group-open:inline">Hide earlier</span>
+                </summary>
+                <CheckInList
+                  rows={rows.slice(SHOWN)}
+                  label={label}
+                  quitting={quitting}
+                  quitDate={stats.quitDate}
+                  editable={editable}
+                />
+              </details>
+            )}
+          </section>
+        </div>
+
+        {children}
+      </Ground>
+    </main>
+  )
+}
+
+/**
+ * Check-ins on a continuous spine, newest first. The page scrolls, not the
+ * list: a fixed-height scroller here once put a second scrollbar inside the
+ * page, which is awkward on a phone.
+ */
+function CheckInList({
+  rows,
+  label,
+  quitting,
+  quitDate,
+  editable,
+}: {
+  rows: Row[]
+  label: string
+  quitting: Quitting
+  quitDate: Date | null
+  editable: boolean
+}) {
+  return (
+        <ol className="mt-5">
+          {rows.map((row, i, all) => {
             const isLast = i === all.length - 1
             const spine = !isLast && (
-              <span
-                aria-hidden
-                className="absolute left-[7px] top-5 h-full w-px bg-border"
-              />
+              <span aria-hidden className="absolute top-6 left-[7px] h-[calc(100%-1rem)] w-0.5 bg-border" />
             )
 
             if (row.kind === "run") {
@@ -208,15 +264,12 @@ export function JourneyView({
                   className="relative flex gap-4 pb-6 last:pb-0"
                 >
                   {spine}
-                  <span
-                    aria-hidden
-                    className="relative mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-primary bg-background"
-                  />
+                  <Dot clean />
                   <div className="min-w-0 flex-1">
-                    <span className="text-sm font-medium">
+                    <span className="font-semibold">
                       {row.count} days {label}
                     </span>
-                    <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
+                    <p className="mt-0.5 text-sm tabular-nums text-muted-foreground">
                       {shortDate(row.from)} &ndash; {shortDate(row.to)}
                     </p>
                   </div>
@@ -225,43 +278,36 @@ export function JourneyView({
             }
 
             const { entry } = row
-            const date = at(entry)
+            const date = new Date(entry.ts)
             const clean = isClean(entry)
             const isQuitDay =
-              stats.quitDate !== null && date.getTime() === stats.quitDate.getTime()
+              quitDate !== null && date.getTime() === quitDate.getTime()
 
             return (
               <li key={entry.id} className="relative flex gap-4 pb-6 last:pb-0">
                 {spine}
-                <span
-                  aria-hidden
-                  className={
-                    clean
-                      ? "relative mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-primary bg-background"
-                      : "relative mt-2 ml-[3px] h-2 w-2 shrink-0 rounded-full bg-border"
-                  }
-                />
+                <Dot clean={clean} />
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-sm font-medium">
+                    <span className="font-semibold">
                       {describeCheckIn(entry, quitting)}
                     </span>
                     <time
                       dateTime={date.toISOString()}
-                      className="text-xs tabular-nums text-muted-foreground"
+                      className="text-sm tabular-nums text-muted-foreground"
                     >
                       {shortDate(date)}
                     </time>
                     {isQuitDay && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold">
                         <CheckCircle2 className="h-3 w-3" />
                         Quit day
                       </span>
                     )}
                   </div>
                   {entry.note && (
-                    <p className="mt-1 max-w-[62ch] text-sm text-muted-foreground">
+                    <p className="mt-1 max-w-[62ch] text-muted-foreground">
                       {entry.note}
                     </p>
                   )}
@@ -281,9 +327,14 @@ export function JourneyView({
             )
           })}
         </ol>
-      </section>
+  )
+}
 
-      {children}
-    </main>
+/** Both kinds take the same width, so the text beside them shares one edge. */
+function Dot({ clean = false }: { clean?: boolean }) {
+  return (
+    <span aria-hidden className="relative mt-1.5 flex size-4 shrink-0 items-center justify-center">
+      <span className={clean ? "size-4 rounded-full bg-primary" : "size-2.5 rounded-full bg-input"} />
+    </span>
   )
 }

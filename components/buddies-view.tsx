@@ -5,6 +5,7 @@ import Link from "next/link"
 import { HeartHandshake, LifeBuoy, UserPlus } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Ground, Sky } from "@/components/sky"
 import { InvitePanel } from "@/components/invite-panel"
 import { NotificationSettings } from "@/components/notification-settings"
 import {
@@ -126,17 +127,19 @@ export function BuddiesView({
   }
 
   return (
-    <main className="container mx-auto max-w-2xl px-4 py-12 sm:py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">Buddies</h1>
-      <p className="mt-3 max-w-[58ch] text-muted-foreground">
+    <main>
+      <Sky size="short">
+      <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Buddies</h1>
+      <p className="mt-3 max-w-[56ch] text-lg">
         Quitting is easier when someone is in your corner. A buddy follows your streak.
         A sponsor also sees when you slip, and is who you reach for when it gets hard.
       </p>
 
-      <NotificationSettings />
+      </Sky>
 
+      <Ground>
       {error && (
-        <p className="mt-6 text-sm text-destructive" role="alert">
+        <p className="mb-6 text-destructive" role="alert">
           {error}
         </p>
       )}
@@ -144,14 +147,14 @@ export function BuddiesView({
       {calls.map((person) => (
         <div
           key={`call-${person.linkId}`}
-          className="mt-6 rounded-xl border border-destructive/30 bg-destructive/5 p-4"
+          className="mb-6 rounded-2xl bg-sun p-5 text-dusk-ink"
           role="status"
         >
-          <p className="flex items-center gap-2 text-sm font-medium">
-            <LifeBuoy className="h-4 w-4 text-destructive" aria-hidden />
+          <p className="flex items-center gap-2 text-lg font-bold">
+            <LifeBuoy className="size-5 shrink-0" aria-hidden />
             {person.name ?? "Someone you sponsor"} is having a hard time
           </p>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1">
             They asked for help {person.askedForHelp}. A message or a call now matters more
             than the right words.
           </p>
@@ -159,28 +162,28 @@ export function BuddiesView({
       ))}
 
       {hasSponsor && (
-        <section className="mt-8 rounded-xl border border-border/60 p-5">
-          <h2 className="text-base font-medium">Having a hard moment?</h2>
+        <section className="mb-6 rounded-2xl bg-card p-5">
+          <h2 className="text-2xl font-bold tracking-tight">Having a hard moment?</h2>
           {sos === "sent" ? (
             <p className="mt-2 text-sm text-muted-foreground" role="status">
               Your sponsor has been told. While you wait,{" "}
-              <Link href="/wellness" className="font-medium text-primary underline-offset-4 hover:underline">
+              <Link href="/wellness" className="font-semibold text-primary underline underline-offset-4">
                 try the breathing exercise
               </Link>{" "}
               — most cravings pass within a few minutes.
             </p>
           ) : (
             <>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-muted-foreground">
                 One tap lets your sponsor know you are struggling. Nothing else is sent.
               </p>
               <Button
-                className="mt-4 gap-2"
-                variant="destructive"
+                size="lg"
+                className="mt-4"
                 onClick={handleSos}
                 disabled={sos === "sending"}
               >
-                <LifeBuoy className="h-4 w-4" aria-hidden />
+                <LifeBuoy aria-hidden />
                 {sos === "sending" ? "Sending…" : "I'm struggling"}
               </Button>
             </>
@@ -188,15 +191,17 @@ export function BuddiesView({
         </section>
       )}
 
+      <NotificationSettings />
+
       {cheers.length > 0 && (
-        <section className="mt-10 border-t border-border/60 pt-8">
-          <h2 className="text-sm font-medium text-muted-foreground">Encouragement</h2>
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold tracking-tight">Encouragement</h2>
           <ul className="mt-4 space-y-3">
             {cheers.map((cheer) => (
               <li key={cheer.id} className="flex items-start gap-3">
-                <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                <p className="text-sm">
-                  <span className="font-medium">{cheer.name ?? "Someone"}</span>
+                <HeartHandshake className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+                <p>
+                  <span className="font-semibold">{cheer.name ?? "Someone"}</span>
                   <span className="text-muted-foreground">: “{CHEER_LABELS[cheer.kind]}” · {cheer.when}</span>
                 </p>
               </li>
@@ -205,27 +210,26 @@ export function BuddiesView({
         </section>
       )}
 
-      <section className="mt-10 border-t border-border/60 pt-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="text-sm font-medium text-muted-foreground">Supporting you</h2>
+      <div className="mt-12 grid gap-x-16 gap-y-14 lg:grid-cols-2">
+      <section>
+        <div className="flex flex-col items-start gap-4">
+          <h2 className="text-2xl font-bold tracking-tight">Supporting you</h2>
           <div className="flex flex-wrap gap-2">
             <Button
               size="sm"
               variant="outline"
               onClick={() => handleInvite("buddy")}
               disabled={busy !== null}
-              className="gap-2"
-            >
-              <UserPlus className="h-3.5 w-3.5" aria-hidden />
+                          >
+              <UserPlus aria-hidden />
               {busy === "buddy" ? "Creating…" : "Invite a buddy"}
             </Button>
             <Button
               size="sm"
               onClick={() => handleInvite("sponsor")}
               disabled={busy !== null}
-              className="gap-2"
-            >
-              <HeartHandshake className="h-3.5 w-3.5" aria-hidden />
+                          >
+              <HeartHandshake aria-hidden />
               {busy === "sponsor" ? "Creating…" : "Invite a sponsor"}
             </Button>
           </div>
@@ -234,20 +238,20 @@ export function BuddiesView({
         {invite && <InvitePanel code={invite.code} role={invite.role} />}
 
         {buddies.length === 0 ? (
-          <p className="mt-4 text-sm text-muted-foreground">Nobody is supporting you yet.</p>
+          <p className="mt-4 text-muted-foreground">Nobody is supporting you yet.</p>
         ) : (
-          <ul className="mt-4 divide-y divide-border/60 border-t border-border/60">
+          <ul className="mt-4 divide-y divide-border border-t border-border">
             {buddies.map((person) => (
               <li key={person.linkId} className="flex items-center justify-between gap-4 py-3">
                 <div className="min-w-0">
-                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+                  <p className="flex flex-wrap items-center gap-2 font-semibold">
                     {person.name ?? (person.state === "pending" ? "Waiting to be accepted" : "Someone")}
                     <Badge variant={person.role === "sponsor" ? "default" : "secondary"}>
                       {person.role === "sponsor" ? "Sponsor" : "Buddy"}
                     </Badge>
                   </p>
                   {person.state === "pending" && (
-                    <p className="text-xs text-muted-foreground">Invite not used yet</p>
+                    <p className="text-sm text-muted-foreground">Invite not used yet</p>
                   )}
                 </div>
                 <Button
@@ -264,20 +268,20 @@ export function BuddiesView({
         )}
       </section>
 
-      <section className="mt-10 border-t border-border/60 pt-8">
-        <h2 className="text-sm font-medium text-muted-foreground">You are supporting</h2>
+      <section>
+        <h2 className="text-2xl font-bold tracking-tight">You are supporting</h2>
 
         {supporting.length === 0 ? (
-          <p className="mt-4 max-w-[58ch] text-sm text-muted-foreground">
+          <p className="mt-4 max-w-[58ch] text-muted-foreground">
             Nobody yet. If someone sends you an invite link, opening it adds them here.
           </p>
         ) : (
-          <ul className="mt-4 divide-y divide-border/60 border-t border-border/60">
+          <ul className="mt-4 divide-y divide-border border-t border-border">
             {supporting.map((person) => (
               <li key={person.linkId} className="py-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+                    <p className="flex flex-wrap items-center gap-2 font-semibold">
                       {person.name ?? "Someone"}
                       {person.role === "sponsor" && <Badge variant="secondary">You sponsor them</Badge>}
                     </p>
@@ -288,12 +292,12 @@ export function BuddiesView({
                             ? `${person.summary.smokeFreeDays.toLocaleString("en-GB")} days smoke-free`
                             : "Not smoke-free right now"}
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                           {person.summary.milestonesReached} of {person.summary.milestoneCount} milestones
                           reached
                         </p>
                         {person.summary.slipDaysRecent !== undefined && (
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-sm text-muted-foreground">
                             {person.summary.lastSlipOn
                               ? `Last slipped ${formatDay(person.summary.lastSlipOn)} · ${person.summary.slipDaysRecent} slip ${person.summary.slipDaysRecent === 1 ? "day" : "days"} in the last 30 days`
                               : "No slips logged"}
@@ -315,7 +319,7 @@ export function BuddiesView({
                 {person.state === "active" && (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {cheered[person.linkId] ? (
-                      <p className="text-xs text-muted-foreground" role="status">
+                      <p className="text-sm text-muted-foreground" role="status">
                         Sent “{CHEER_LABELS[cheered[person.linkId]]}”
                       </p>
                     ) : (
@@ -324,8 +328,7 @@ export function BuddiesView({
                           key={kind}
                           size="sm"
                           variant="outline"
-                          className="h-8 text-xs"
-                          onClick={() => handleCheer(person.linkId, kind)}
+                                                    onClick={() => handleCheer(person.linkId, kind)}
                         >
                           {CHEER_LABELS[kind]}
                         </Button>
@@ -338,6 +341,8 @@ export function BuddiesView({
           </ul>
         )}
       </section>
+      </div>
+      </Ground>
     </main>
   )
 }

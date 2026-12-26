@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PlusCircle } from 'lucide-react';
 import { getLogs } from './actions';
 import { AppHeader } from '@/components/app-header';
+import { Sky } from '@/components/sky';
 import { Button } from '@/components/ui/button';
 import { JourneyView } from '@/components/journey-view';
 import { DailyLogDialog } from '@/components/daily-log-dialog';
@@ -31,20 +32,20 @@ export default async function AppPage() {
   const substances = tracked(settings.quitting);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-svh bg-background">
       <AppHeader currentPage="journey" />
 
       {logs.length === 0 ? (
-        <main className="container mx-auto max-w-3xl px-4 py-12 sm:py-16">
-          <div className="py-16">
-            <h1 className="text-3xl font-semibold tracking-tight">No check-ins yet</h1>
-            <p className="mt-3 max-w-[52ch] text-muted-foreground">
+        <main>
+          <Sky clearDays={0}>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">No check-ins yet</h1>
+            <p className="mt-4 max-w-[44ch] text-lg">
               Log a day and the chart starts here. One check-in is enough to begin.
             </p>
-            <Button asChild size="lg" className="mt-6">
+            <Button asChild size="lg" variant="sky" className="mt-6">
               <Link href="/onboarding">Log your first day</Link>
             </Button>
-          </div>
+          </Sky>
         </main>
       ) : (
         <JourneyView
@@ -64,8 +65,8 @@ export default async function AppPage() {
             <DailyLogDialog
               quitting={settings.quitting}
               trigger={
-                <Button className="shrink-0 gap-1.5">
-                  <PlusCircle className="h-4 w-4" />
+                <Button variant="sky" className="shrink-0">
+                  <PlusCircle aria-hidden />
                   Log today
                 </Button>
               }

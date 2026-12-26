@@ -43,25 +43,27 @@ for (const screen of SCREENS) {
   })
 }
 
-test("mobile nav opens and lists every destination", async ({ page }, testInfo) => {
+test("the phone tab bar reaches every destination and covers nothing", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "small-screen behaviour only")
 
   await page.goto("/dev/dashboard", { waitUntil: "networkidle" })
 
-  // The bar is hidden below `sm`; the drawer is the only way through.
-  await expect(page.getByRole("navigation")).toBeHidden()
-
-  await page.getByRole("button", { name: /open menu/i }).click()
-  const drawer = page.getByRole("dialog")
-  await expect(drawer).toBeVisible()
-
-  for (const label of ["Dashboard", "Journey", "Wellness", "Account"]) {
-    await expect(drawer.getByRole("link", { name: label })).toBeVisible()
+  // The desktop links are hidden below `sm`; the bar is the only way through.
+  const bar = page.locator("[data-tab-bar]")
+  await expect(bar).toBeVisible()
+  for (const label of ["Today", "Journey", "Craving", "Buddies", "Account"]) {
+    await expect(bar.getByRole("link", { name: label })).toBeVisible()
   }
+
+  // At the very bottom of the page, the last of the content clears the bar.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  const mainBottom = await page.locator("main").evaluate((el) => el.getBoundingClientRect().bottom)
+  const barTop = await bar.evaluate((el) => el.getBoundingClientRect().top)
+  expect(mainBottom).toBeLessThanOrEqual(barTop + 1)
 
   await page.addStyleTag({ content: HIDE_DEV_CHROME })
   await page.screenshot({
-    path: outDir(testInfo.project.name, "nav-open"),
+    path: outDir(testInfo.project.name, "tab-bar"),
     fullPage: false,
     animations: "disabled",
   })

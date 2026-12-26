@@ -1,16 +1,14 @@
 import { DeleteAccountButton } from "@/app/account/delete-account-button"
 import { ExportDataButton } from "@/app/account/export-data-button"
 import { CheckinReminder } from "@/components/checkin-reminder"
+import { SettingsGroup } from "@/components/settings-group"
+import { Ground, Sky } from "@/components/sky"
 import { SettingsForm } from "@/components/settings-form"
 import type { UserSettings } from "@/lib/user-settings"
 
 /**
- * Account settings.
- *
- * Three bordered cards became three plain sections separated by rules. The
- * frames added nothing: nobody needs a box drawn around their email address,
- * and giving the destructive section the same treatment as the other two was
- * the only thing making it look ordinary.
+ * Account settings: each group's title on the left, its controls on the right,
+ * so the titles can be scanned down one edge. They stack on a phone.
  */
 export function AccountView({
   name,
@@ -24,64 +22,55 @@ export function AccountView({
   checkinReminder: boolean
 }) {
   return (
-    <main className="container mx-auto max-w-2xl px-4 py-12 sm:py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">Account</h1>
+    <main>
+      <Sky size="short">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Account</h1>
+      </Sky>
 
-      <section className="mt-10">
-        <h2 className="text-sm font-medium text-muted-foreground">Profile</h2>
-        <dl className="mt-3 space-y-3 text-sm">
-          {name && (
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">Name</dt>
-              <dd>{name}</dd>
+      <Ground className="divide-y divide-border *:py-10 *:first:pt-0 *:last:pb-0">
+        <SettingsGroup title="Profile">
+          <dl className="space-y-3">
+            {name && (
+              <div className="flex flex-wrap justify-between gap-x-4">
+                <dt className="text-muted-foreground">Name</dt>
+                <dd className="font-medium">{name}</dd>
+              </div>
+            )}
+            <div className="flex flex-wrap justify-between gap-x-4">
+              <dt className="text-muted-foreground">Email</dt>
+              <dd className="min-w-0 font-medium break-words">{email ?? "—"}</dd>
             </div>
-          )}
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted-foreground">Email</dt>
-            <dd>{email ?? "—"}</dd>
-          </div>
-        </dl>
-      </section>
+          </dl>
+        </SettingsGroup>
 
-      <section className="mt-10 border-t border-border/60 pt-8">
-        <h2 className="text-sm font-medium text-muted-foreground">Your quit</h2>
-        <p className="mt-2 max-w-[58ch] text-sm text-muted-foreground">
-          What you are quitting, and what the figures on your dashboard are worked out from.
-        </p>
-        <div className="mt-5">
+        <SettingsGroup
+          title="Your quit"
+          description="What you are quitting, and what the figures on your Today page are worked out from."
+        >
           <SettingsForm settings={settings} submitLabel="Save changes" />
-        </div>
-      </section>
+        </SettingsGroup>
 
-      <CheckinReminder enabled={checkinReminder} />
+        <CheckinReminder enabled={checkinReminder} />
 
-      <section className="mt-10 border-t border-border/60 pt-8">
-        <h2 className="text-sm font-medium text-muted-foreground">Your data</h2>
-        <p className="mt-2 max-w-[58ch] text-sm text-muted-foreground">
-          Download everything we hold about you — your profile and every check-in —
-          as a JSON file.
-        </p>
-        <div className="mt-4">
+        <SettingsGroup
+          title="Your data"
+          description="Download everything we hold about you, your profile and every check-in, as a JSON file."
+        >
           <ExportDataButton />
-        </div>
-      </section>
+        </SettingsGroup>
 
-      {/* The only section that keeps a frame, because it is the only one where a
-          mis-click cannot be undone. */}
-      <section className="mt-10 rounded-xl border border-destructive/30 p-5">
-        <h2 className="text-sm font-medium text-destructive">Delete your data</h2>
-        <p className="mt-2 max-w-[58ch] text-sm text-muted-foreground">
-          Permanently deletes everything SmokeFree holds about you. This cannot be undone.
-          Download your data first if you want to keep a copy.
-        </p>
-        <p className="mt-2 max-w-[58ch] text-sm text-muted-foreground">
-          Your sign-in is shared with the other apps on nikolayvalev.com, so it stays. To
-          remove it too, open Manage account from your profile picture at the top.
-        </p>
-        <div className="mt-4">
+        <SettingsGroup
+          title="Delete your data"
+          description="Permanently deletes everything SmokeFree holds about you. This cannot be undone."
+        >
+          <p className="mb-4 max-w-[58ch] text-muted-foreground">
+            Download your data first if you want to keep a copy. Your sign-in is shared with
+            the other apps on nikolayvalev.com, so it stays. To remove it too, open Manage
+            account from your profile picture at the top.
+          </p>
           <DeleteAccountButton />
-        </div>
-      </section>
+        </SettingsGroup>
+      </Ground>
     </main>
   )
 }

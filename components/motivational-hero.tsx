@@ -16,8 +16,8 @@ import type { MotivationalQuote } from "@/lib/data/motivational-quotes"
  */
 export function MotivationalHero({ quote }: { quote: MotivationalQuote }) {
   return (
-    <figure className="border-l-2 border-primary/30 pl-5">
-      <blockquote className="text-lg font-medium tracking-tight text-balance sm:text-xl">
+    <figure>
+      <blockquote className="text-2xl leading-snug font-bold tracking-tight text-balance">
         {quote.quote}
       </blockquote>
       {quote.author && (

@@ -28,12 +28,12 @@ export function QuittingChoice({
 }) {
   return (
     <fieldset>
-      <legend className="text-sm font-medium">{label}</legend>
+      <legend className="text-sm font-semibold">{label}</legend>
       <div className="mt-2 grid gap-2 sm:grid-cols-3">
         {QUITTING.map((option) => (
           <label
             key={option}
-            className="flex cursor-pointer items-start gap-3 rounded-lg border border-border/60 px-4 py-3 transition-colors hover:border-border has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring"
+            className="flex cursor-pointer items-start gap-3 rounded-xl border border-input px-4 py-3 transition-colors hover:bg-accent has-[:checked]:border-primary has-[:checked]:bg-secondary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring"
           >
             <input
               type="radio"
@@ -44,7 +44,7 @@ export function QuittingChoice({
               className="mt-1 accent-[var(--primary)]"
             />
             <span>
-              <span className="block text-sm font-medium">{OPTIONS[option].label}</span>
+              <span className="block font-semibold">{OPTIONS[option].label}</span>
               <span className="block text-xs text-muted-foreground">{OPTIONS[option].hint}</span>
             </span>
           </label>

@@ -116,7 +116,9 @@ export function SettingsForm({
   }
 
   const currencyField = (
-    <div className="space-y-1.5 sm:col-span-1">
+    // Gap, not space-y: Radix adds a hidden select after the trigger, which
+    // would give the trigger a bottom margin and lift it out of line.
+    <div className="flex flex-col gap-1.5 sm:col-span-1">
       <Label htmlFor="currency">Currency</Label>
       <Select value={currency} onValueChange={setCurrency}>
         <SelectTrigger id="currency">
@@ -157,7 +159,7 @@ export function SettingsForm({
         <fieldset className="space-y-5">
           {/* Named only when there are two groups to tell apart. */}
           {cannabis && (
-            <legend className="mb-3 text-base font-medium tracking-tight">Cigarettes</legend>
+            <legend className="mb-3 text-lg font-bold tracking-tight">Cigarettes</legend>
           )}
           <div className="space-y-1.5">
             <Label htmlFor="baseline">Cigarettes a day before you quit</Label>
@@ -177,7 +179,7 @@ export function SettingsForm({
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid items-end gap-4 sm:grid-cols-3">
             {currencyField}
 
             <div className="space-y-1.5 sm:col-span-1">
@@ -219,10 +221,10 @@ export function SettingsForm({
       {cannabis && (
         // The rule sits on a wrapper: a legend does not lay out inside a
         // fieldset's own border the way a block would.
-        <div className={cigarettes ? "border-t border-border/60 pt-5" : undefined}>
+        <div className={cigarettes ? "border-t border-border pt-5" : undefined}>
           <fieldset className="space-y-5">
             {cigarettes && (
-              <legend className="mb-3 text-base font-medium tracking-tight">Cannabis</legend>
+              <legend className="mb-3 text-lg font-bold tracking-tight">Cannabis</legend>
             )}
             <div className="space-y-1.5">
               <Label htmlFor="sessions-per-day">Times a day you used cannabis</Label>
@@ -242,7 +244,7 @@ export function SettingsForm({
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid items-end gap-4 sm:grid-cols-3">
               {/* The currency is shared, and asked once. */}
               {!cigarettes && currencyField}
 

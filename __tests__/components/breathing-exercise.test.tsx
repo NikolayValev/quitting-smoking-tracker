@@ -14,7 +14,7 @@ describe("BreathingExercise", () => {
   it("renders breathing exercise component", () => {
     render(<BreathingExercise />)
 
-    expect(screen.getByText("Breathing Exercise")).toBeInTheDocument()
+    expect(screen.getByText("Breathing exercise")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: /start breathing exercise/i })).toBeInTheDocument()
   })
 
@@ -33,7 +33,7 @@ describe("BreathingExercise", () => {
   it("displays correct initial phase", () => {
     render(<BreathingExercise />)
 
-    expect(screen.getByText("Breathe In")).toBeInTheDocument()
+    expect(screen.getByText("Breathe in")).toBeInTheDocument()
     expect(screen.getByText("4")).toBeInTheDocument()
   })
 
@@ -53,6 +53,6 @@ describe("BreathingExercise", () => {
     })
 
     expect(screen.getByRole("button", { name: /start breathing exercise/i })).toBeInTheDocument()
-    expect(screen.getByText("Breathe In")).toBeInTheDocument()
+    expect(screen.getByText("Breathe in")).toBeInTheDocument()
   })
 })

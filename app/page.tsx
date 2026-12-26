@@ -1,7 +1,21 @@
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { Logo } from "@/components/logo"
+import { Ground, Sky } from "@/components/sky"
+import { WITHDRAWAL_PHASES } from "@/lib/withdrawal"
 import { CalendarClock, Coffee, HeartHandshake, Moon, PiggyBank } from "lucide-react"
+
+/** Four stretches of a cigarette quit, in the words the app itself uses. */
+const TIMELINE = [
+  { id: "peak", when: "Days two and three" },
+  { id: "habit", when: "From day three" },
+  { id: "week-two", when: "Week two" },
+  { id: "just-one", when: "After a month" },
+].map(({ id, when }) => ({
+  id,
+  when,
+  title: WITHDRAWAL_PHASES.find((phase) => phase.id === id)?.title ?? "",
+}))
 
 /**
  * Each feature names something specific to what is being quit. The earlier
@@ -14,7 +28,7 @@ const features = [
   {
     icon: CalendarClock,
     title: "Know what day three feels like",
-    body: "Withdrawal peaks in the first three days and fades over about a month. The dashboard tells you what is normal for the day you are on, so a bad afternoon reads as expected rather than as failure.",
+    body: "Withdrawal peaks in the first three days and fades over about a month. The app tells you what is normal for the day you are on, so a bad afternoon reads as expected rather than as failure.",
   },
   {
     icon: Coffee,
@@ -39,89 +53,86 @@ const features = [
 ]
 
 export default function HomePage() {
+  const [first, ...rest] = features
+
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border/60">
-        <div className="container mx-auto flex h-14 items-center justify-between px-4">
+    <div className="min-h-svh bg-background">
+      <header className="bg-sky-top text-white">
+        <div className="shell flex h-16 items-center justify-between sm:h-20 [--ring:white]">
           <Logo />
           <div className="flex items-center gap-1">
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/demo">See a demo</Link>
-            </Button>
-            <Button size="sm" asChild>
+            <Link
+              href="/demo"
+              className="hidden min-h-11 items-center rounded-full px-4 font-semibold transition-colors hover:bg-white/15 sm:flex"
+            >
+              See a demo
+            </Link>
+            <Button variant="sky" asChild>
               <Link href="/sign-in">Sign in</Link>
             </Button>
           </div>
         </div>
       </header>
 
-      <main className="container mx-auto px-4">
-        {/* Left-aligned rather than a centred stack: the page reads as a
-            document with a spine, and it is the same shape on a phone. */}
-        <section className="mx-auto max-w-3xl py-20 sm:py-28">
-          <p className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <span className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1 font-medium text-foreground">
-              For quitting cigarettes
-            </span>
-            <span className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1 font-medium text-foreground">
-              Cannabis
-            </span>
-            <span className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1 font-medium text-foreground">
-              Or both
-            </span>
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-            Quitting is a lot of small days.
-            <span className="block text-muted-foreground">This counts them.</span>
+      <main>
+        <Sky className="[--ring:white]">
+          <h1 className="max-w-[14ch] text-5xl leading-none font-bold tracking-tighter sm:text-7xl lg:text-8xl">
+            Quitting is a lot of small days. This counts them.
           </h1>
-          <p className="mt-6 max-w-[58ch] text-lg text-muted-foreground">
-            Log a check-in a day, know what withdrawal will feel like before it arrives,
-            and have a plan for the coffee, the car and the drink after work.
+          <p className="mt-6 max-w-[48ch] text-lg sm:text-xl">
+            For cigarettes, cannabis, or both. Log a check-in a day, know what withdrawal
+            will feel like before it arrives, and have a plan for the coffee, the car and
+            the drink after work.
           </p>
           {/* The sample journey leads. Most people arriving here are looking
               rather than quitting, and it is the screen worth showing them —
               a real ninety-day history, no account required. */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button size="lg" asChild>
+            <Button size="lg" variant="sky" asChild>
               <Link href="/demo">See a sample journey</Link>
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button size="lg" variant="sky-dark" asChild>
               <Link href="/sign-up">Create an account</Link>
             </Button>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
-            No account needed to look around.
-          </p>
-        </section>
+        </Sky>
 
-        {/* Rules rather than cards. Three identical boxes would say these are
-            three products; they are three parts of one. */}
-        <section className="mx-auto max-w-3xl border-t border-border/60 pb-24">
-          <ul>
-            {features.map(({ icon: Icon, title, body }) => (
-              <li
-                key={title}
-                className="flex gap-5 border-b border-border/60 py-8 last:border-b-0"
-              >
-                <Icon className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                <div>
-                  <h2 className="text-lg font-medium tracking-tight">{title}</h2>
-                  <p className="mt-2 max-w-[62ch] text-muted-foreground">{body}</p>
-                </div>
+        <Ground>
+          {/* The first feature shows itself: these are the app's own notes for
+              each stretch of a quit, not a description of them. */}
+          <section>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">{first.title}</h2>
+            <p className="mt-4 max-w-[62ch] text-lg text-muted-foreground">{first.body}</p>
+            <ol className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              {TIMELINE.map(({ id, when, title }) => (
+                <li key={id} className="border-t-4 border-primary pt-3">
+                  <p className="text-sm font-medium text-muted-foreground">{when}</p>
+                  <p className="mt-1 text-lg leading-snug font-bold">{title}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <ul className="mt-20 grid gap-x-16 gap-y-12 sm:grid-cols-2">
+            {rest.map(({ icon: Icon, title, body }) => (
+              <li key={title}>
+                <Icon className="size-7 text-primary" aria-hidden />
+                <h2 className="mt-3 text-2xl font-bold tracking-tight">{title}</h2>
+                <p className="mt-2 max-w-[58ch] text-muted-foreground">{body}</p>
               </li>
             ))}
           </ul>
-        </section>
+        </Ground>
       </main>
 
-      <footer className="border-t border-border/60">
-        <div className="container mx-auto flex flex-col gap-3 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <footer className="border-t border-border">
+        <div className="shell flex flex-wrap items-center justify-between gap-x-6 py-4 text-muted-foreground">
           <span>© {new Date().getFullYear()} SmokeFree</span>
           <div className="flex gap-6">
-            <Link href="/privacy" className="transition-colors hover:text-foreground">
+            <Link href="/privacy" className="flex min-h-11 items-center hover:text-foreground">
               Privacy
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-foreground">
+            <Link href="/terms" className="flex min-h-11 items-center hover:text-foreground">
               Terms
             </Link>
           </div>

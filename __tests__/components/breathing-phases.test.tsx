@@ -30,7 +30,7 @@ describe("BreathingExercise phase machine", () => {
   it("holds Breathe In for its full 4 seconds", async () => {
     await start()
     await tick(3)
-    expect(screen.getByText("Breathe In")).toBeInTheDocument()
+    expect(screen.getByText("Breathe in")).toBeInTheDocument()
   })
 
   it("advances Breathe In -> Hold after 4 seconds", async () => {
@@ -42,14 +42,14 @@ describe("BreathingExercise phase machine", () => {
   it("advances Hold -> Breathe Out after a further 4 seconds", async () => {
     await start()
     await tick(8)
-    expect(screen.getByText("Breathe Out")).toBeInTheDocument()
+    expect(screen.getByText("Breathe out")).toBeInTheDocument()
   })
 
   it("returns to Breathe In after a full 16-second cycle", async () => {
     await start()
     // inhale 4 + hold 4 + exhale 6 + rest 2 = 16
     await tick(16)
-    expect(screen.getByText("Breathe In")).toBeInTheDocument()
+    expect(screen.getByText("Breathe in")).toBeInTheDocument()
   })
 
   it("drives the progress bar across the phase", async () => {

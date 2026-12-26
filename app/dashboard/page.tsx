@@ -17,7 +17,7 @@ import type { Metadata } from "next"
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: "Dashboard — SmokeFree",
+  title: "Today — SmokeFree",
   description: "Track your smoke-free progress, view milestones, and access wellness tools",
 }
 
@@ -41,7 +41,7 @@ export default async function DashboardPage() {
   const tipOfTheDay = pickForToday(tipsFor(settings.quitting))
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-svh bg-background">
       <AppHeader currentPage="dashboard" />
       <DashboardView
         checkIns={logs}
@@ -52,8 +52,8 @@ export default async function DashboardPage() {
             quitting={settings.quitting}
             defaultOpen={logs.length > 0 && !hasLoggedToday}
             trigger={
-              <Button className="shrink-0 gap-1.5">
-                <PlusCircle className="h-4 w-4" />
+              <Button variant="sky" className="shrink-0">
+                <PlusCircle aria-hidden />
                 Log today
               </Button>
             }

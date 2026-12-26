@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { Logo } from "@/components/logo"
+import { Ground, Sky } from "@/components/sky"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -7,20 +9,19 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-16 max-w-3xl">
-        <div className="mb-8">
-          <Link href="/" className="text-sm text-muted-foreground hover:text-primary">
-            ← Back to home
+    <div className="min-h-svh bg-background">
+      <main>
+        <Sky size="short">
+          <Link href="/" aria-label="SmokeFree home" className="inline-flex min-h-11 items-center">
+            <Logo />
           </Link>
-        </div>
-
-        <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-muted-foreground mb-8">Last updated: November 2026</p>
-
-        <div className="prose prose-neutral dark:prose-invert max-w-none space-y-6">
+          <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-6xl">Privacy Policy</h1>
+          <p className="mt-3">Last updated: November 2026</p>
+        </Sky>
+        <Ground>
+          <div className="max-w-[68ch] space-y-10">
           <section>
-            <h2 className="text-xl font-semibold mb-3">What we collect</h2>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight">What we collect</h2>
             <p className="text-muted-foreground">
               When you sign in, we receive your email address, and your name if you have given one. We also store
               what you enter in the app: whether you are quitting cigarettes, cannabis or both; how much you
@@ -37,7 +38,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3">How we use your data</h2>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight">How we use your data</h2>
             <p className="text-muted-foreground">
               Your data is used solely to power your personal smoke-free dashboard — calculating days smoke-free,
               money saved, and milestone achievements. We do not sell, share, or use your data for advertising.
@@ -45,7 +46,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3">Where your data is stored</h2>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight">Where your data is stored</h2>
             <p className="text-muted-foreground">
               Your data is stored securely in Neon (PostgreSQL), accessed through Drizzle ORM. Every database query
               is scoped to your account at the application level, so only your own records are ever read or written.
@@ -55,7 +56,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3">Your data: access and deletion</h2>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight">Your data: access and deletion</h2>
             <p className="text-muted-foreground">
               You can download a copy of everything we hold about you at any time from your{" "}
               <Link href="/account" className="underline underline-offset-4">
@@ -77,7 +78,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3">Sharing with a buddy</h2>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight">Sharing with a buddy</h2>
             <p className="text-muted-foreground">
               You can invite one or more people to follow your progress. A buddy sees two
               things: how many days you have gone without, and how many health milestones
@@ -96,7 +97,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3">Analytics</h2>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight">Analytics</h2>
             <p className="text-muted-foreground">
               We use Vercel Analytics to understand aggregate usage patterns (page views, performance); it does not
               use cookies or collect personally identifiable information. We also use PostHog to understand product
@@ -107,7 +108,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3">Contact</h2>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight">Contact</h2>
             <p className="text-muted-foreground">
               For privacy-related questions, contact us at{" "}
               <a href="mailto:nikolaivalev@gmail.com" className="underline underline-offset-4">
@@ -116,8 +117,9 @@ export default function PrivacyPage() {
               .
             </p>
           </section>
-        </div>
-      </div>
+          </div>
+        </Ground>
+      </main>
     </div>
   )
 }

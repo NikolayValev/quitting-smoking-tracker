@@ -2,45 +2,27 @@ import Image from "next/image"
 import { cn } from "@/lib/utils"
 
 /**
- * The SmokeFree lockup: mark plus wordmark.
+ * The SmokeFree lockup: mark plus wordmark, in white.
  *
- * The mark ships as two fixed-colour rasters rather than one themeable asset —
- * dark ink for light backgrounds, cream for dark ones — so CSS swaps them
- * rather than trying to recolour a PNG. Both files are trimmed to their
- * artwork, which is what keeps them the same optical size across the swap:
- * padding baked into one and not the other would make the logo visibly resize
- * when the theme changed.
+ * It only ever sits on the sky, so there is one version. The wordmark is live
+ * text rather than the raster lockup: it stays selectable and searchable, and
+ * the page never ships a second copy of the logo's pixels.
  *
- * The wordmark stays as live text rather than using the raster lockup. It
- * inherits `text-primary`, so it themes for free, stays selectable and
- * searchable, and never ships a second copy of the logo's pixels.
- *
- * `alt=""` on both images is deliberate: the wordmark beside them already
- * carries the name, so labelling the mark too would make a screen reader
- * announce "SmokeFree" twice.
+ * `alt=""` is deliberate: the wordmark beside it already carries the name, so
+ * labelling the mark too would make a screen reader say "SmokeFree" twice.
  */
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("flex items-center gap-2", className)}>
+    <span className={cn("flex items-center gap-2 text-white", className)}>
       <Image
-        src="/logo-mark-green.png"
+        src="/logo-mark-white.png"
         alt=""
-        width={254}
-        height={363}
+        width={171}
+        height={240}
         priority
-        className="h-5 w-auto dark:hidden"
+        className="h-6 w-auto"
       />
-      <Image
-        src="/logo-mark-cream.png"
-        alt=""
-        width={491}
-        height={690}
-        priority
-        className="hidden h-5 w-auto dark:block"
-      />
-      <span className="text-base font-semibold tracking-tight">
-        Smoke<span className="text-primary">Free</span>
-      </span>
+      <span className="text-lg font-bold tracking-tight">SmokeFree</span>
     </span>
   )
 }

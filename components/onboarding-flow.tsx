@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { SettingsForm } from "@/components/settings-form"
 import { QuittingChoice } from "@/components/quitting-choice"
 import { CountFields, parseCounts, type CountDraft } from "@/components/count-fields"
+import { Hills } from "@/components/sky"
 import { Logo } from "@/components/logo"
 import { createLog } from "@/app/app/actions"
 import { saveSettings } from "@/app/settings/actions"
@@ -103,12 +104,15 @@ export function OnboardingFlow({ settings }: { settings: UserSettings }) {
   )
 
   return (
-    <main className="container mx-auto max-w-xl px-4 py-16">
+    <main className="sky-day relative isolate min-h-svh px-4 pt-8 pb-24 sm:pt-14">
+      <Hills className="-z-10 h-40" />
+      <div className="mx-auto max-w-xl">
       <Logo />
+      <div className="mt-6 rounded-3xl bg-background p-6 sm:p-10">
 
       {step === "quitting" && (
-        <section className="mt-10">
-          <h1 className="text-3xl font-semibold tracking-tight">What are you quitting?</h1>
+        <section>
+          <h1 className="text-3xl font-bold tracking-tight">What are you quitting?</h1>
           <p className="mt-3 max-w-[52ch] text-muted-foreground">
             The check-ins, the withdrawal notes and the plans all follow from this. You
             can change it later.
@@ -133,10 +137,10 @@ export function OnboardingFlow({ settings }: { settings: UserSettings }) {
       )}
 
       {step === "settings" && (
-        <section className="mt-10">
-          <h1 className="text-3xl font-semibold tracking-tight">{COST_HEADLINE[quitting]}</h1>
+        <section>
+          <h1 className="text-3xl font-bold tracking-tight">{COST_HEADLINE[quitting]}</h1>
           <p className="mt-3 max-w-[52ch] text-muted-foreground">
-            This is what the savings on your dashboard are worked out from. You can
+            This is what the savings on your Today page are worked out from. You can
             change it later, and skip it for now if you would rather.
           </p>
 
@@ -161,8 +165,8 @@ export function OnboardingFlow({ settings }: { settings: UserSettings }) {
       )}
 
       {step === "first-log" && (
-        <section className="mt-10">
-          <h1 className="text-3xl font-semibold tracking-tight">How did today go?</h1>
+        <section>
+          <h1 className="text-3xl font-bold tracking-tight">How did today go?</h1>
           <p className="mt-3 max-w-[52ch] text-muted-foreground">{FIRST_LOG_HINT[quitting]}</p>
 
           <form onSubmit={submitFirstLog} className="mt-8 space-y-5">
@@ -201,6 +205,8 @@ export function OnboardingFlow({ settings }: { settings: UserSettings }) {
           </form>
         </section>
       )}
+      </div>
+      </div>
     </main>
   )
 }

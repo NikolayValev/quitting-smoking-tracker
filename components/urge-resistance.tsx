@@ -49,12 +49,12 @@ export function UrgeResistance({
     return (
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex items-start justify-between gap-4">
             <div>
               <CardTitle>{selectedStrategyData.title}</CardTitle>
               <CardDescription>{selectedStrategyData.description}</CardDescription>
             </div>
-            <Button variant="ghost" size="sm" onClick={back}>
+            <Button variant="ghost" size="sm" className="shrink-0" onClick={back}>
               Back
             </Button>
           </div>
@@ -65,7 +65,8 @@ export function UrgeResistance({
               <button
                 key={index}
                 onClick={() => toggleStep(index)}
-                className="w-full flex items-start gap-3 p-4 rounded-lg border hover:bg-muted/50 transition-colors text-left"
+                aria-pressed={completedSteps.includes(index)}
+                className="flex w-full items-start gap-3 rounded-xl bg-background p-4 text-left transition-colors hover:bg-accent"
               >
                 <div
                   className={`flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center mt-0.5 ${
@@ -82,8 +83,8 @@ export function UrgeResistance({
           </div>
 
           {completedSteps.length === selectedStrategyData.steps.length && (
-            <div className="mt-6 p-4 bg-primary/10 rounded-lg text-center">
-              <p className="font-medium text-primary">
+            <div className="mt-6 rounded-xl bg-secondary p-4 text-center">
+              <p className="text-lg font-bold">
                 {substance === "cannabis"
                   ? "That one passed without using."
                   : "That one passed without a cigarette."}
@@ -106,14 +107,14 @@ export function UrgeResistance({
     return (
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex items-start justify-between gap-4">
             <div>
               <CardTitle>Something else</CardTitle>
               <CardDescription>
                 Breathe through it with the exercise above. It passes either way.
               </CardDescription>
             </div>
-            <Button variant="ghost" size="sm" onClick={back}>
+            <Button variant="ghost" size="sm" className="shrink-0" onClick={back}>
               Back
             </Button>
           </div>
@@ -129,7 +130,7 @@ export function UrgeResistance({
   // and wrapping bordered rows in a bordered card inside a bordered section put
   // three frames around a list of four links.
   return (
-    <ul className="grid gap-2">
+    <ul className="grid gap-3 sm:grid-cols-2">
       {copingStrategies.map((strategy) => (
         <li key={strategy.id}>
           <button
@@ -139,10 +140,10 @@ export function UrgeResistance({
               signal(strategy.id)
               setSelectedStrategy(strategy.id)
             }}
-            className="group flex w-full items-center justify-between gap-4 rounded-xl border border-border/60 bg-card px-5 py-4 text-left transition-colors hover:border-border hover:bg-muted/40"
+            className="group flex h-full w-full items-center justify-between gap-4 rounded-2xl bg-card px-5 py-4 text-left transition-colors hover:bg-accent"
           >
             <span>
-              <span className="block font-medium tracking-tight">{strategy.title}</span>
+              <span className="block text-lg leading-snug font-bold tracking-tight">{strategy.title}</span>
               <span className="mt-0.5 block text-sm text-muted-foreground">
                 {strategy.description}
               </span>
@@ -161,7 +162,7 @@ export function UrgeResistance({
             signal("other")
             setSelectedStrategy("other")
           }}
-          className="px-5 py-3 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          className="flex h-full min-h-11 items-center px-5 font-semibold text-primary underline-offset-4 hover:underline"
         >
           Something else? Record it anyway
         </button>

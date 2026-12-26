@@ -102,10 +102,10 @@ export function CheckInActions({
           // Quiet by default rather than hidden until hover: a hover-only
           // control does not exist on a touch screen, which is where most of
           // these check-ins get corrected.
-          className="h-7 w-7 shrink-0 text-muted-foreground/50 transition-colors hover:text-foreground"
+          className="-my-1.5 shrink-0 text-muted-foreground hover:text-foreground"
           aria-label={`Edit check-in for ${date}`}
         >
-          <Pencil className="h-3.5 w-3.5" aria-hidden />
+          <Pencil aria-hidden />
         </Button>
       </DialogTrigger>
 

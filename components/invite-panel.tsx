@@ -43,8 +43,8 @@ export function InvitePanel({
   }
 
   return (
-    <div className="mt-4 rounded-xl border border-primary/25 bg-primary/5 p-5">
-      <p className="text-sm font-medium">Send this link to your {role}</p>
+    <div className="mt-4 rounded-2xl bg-card p-5">
+      <p className="text-lg font-bold tracking-tight">Send this link to your {role}</p>
 
       <p className="mt-3 break-all rounded-lg bg-background px-3 py-2 font-mono text-sm">
         {url}
@@ -64,7 +64,7 @@ export function InvitePanel({
         </p>
       )}
 
-      <dl className="mt-5 space-y-2 border-t border-primary/20 pt-4 text-sm">
+      <dl className="mt-5 space-y-2 border-t border-border pt-4 text-sm">
         <div>
           <dt className="font-medium">They will see</dt>
           <dd className="text-muted-foreground">

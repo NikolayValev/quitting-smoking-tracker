@@ -56,8 +56,8 @@ export function RelaxationPreview() {
           <li
             key={technique.id}
             className={cn(
-              "relative overflow-hidden rounded-xl border p-5 transition-colors",
-              isActive ? "border-primary/40 bg-primary/5" : "border-border/60 bg-card",
+              "relative overflow-hidden rounded-2xl bg-card p-5",
+              isActive && "ring-2 ring-primary",
             )}
           >
             {/* The session's progress, drawn as the card filling up rather than
@@ -72,8 +72,8 @@ export function RelaxationPreview() {
 
             <div className="relative">
               <p className="text-xs text-muted-foreground">{technique.duration}</p>
-              <h3 className="mt-1 text-base font-medium tracking-tight">{technique.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{technique.description}</p>
+              <h3 className="mt-1 text-lg font-bold tracking-tight">{technique.title}</h3>
+              <p className="mt-1 text-muted-foreground">{technique.description}</p>
 
               <div className="mt-4 flex items-center gap-3">
                 {isActive ? (

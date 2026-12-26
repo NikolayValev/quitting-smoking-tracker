@@ -23,7 +23,7 @@ export default async function WellnessPage() {
   const quoteOfTheDay = pickForToday(quotesFor(quitting))
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-svh bg-background">
       <AppHeader currentPage="wellness" />
       <WellnessView quote={quoteOfTheDay} tip={tipOfTheDay} quitting={quitting} />
     </div>

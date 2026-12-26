@@ -41,6 +41,15 @@ CI (`.github/workflows/ci.yml`) runs, in order: install `--frozen-lockfile`,
 **Direction: real users, not a portfolio demo** (decided 2026-10-27). See the note at
 the top of `PRODUCTION_READINESS.md`; NIK-117 (production Clerk) is the gate.
 
+**Visual direction: "Clear air"** (2026-12-26). Every screen opens on an illustrated
+sky (`components/sky.tsx`) with a white sheet over its hills; the craving screen is
+always at dusk. The horizon haze clears over the first 30 days gone without, and a
+slip does not bring it back. Tokens are in `app/globals.css`: white text belongs
+above the horizon strip only, where it passes AA. Type is Figtree. Phones get a
+bottom tab bar (`components/tab-bar.tsx`, replacing the drawer) so craving help is
+one tap away. Labels are Today, Journey, Craving, Buddies, Account; the routes did
+not change. Red is for deleting only, so the SOS button is not red.
+
 **Sponsors and signals** — migration `0006` adds `buddy_links.role`
 (`buddy` | `sponsor`) and `buddy_signals`. A sponsor additionally sees
 `lastSlipOn` and `slipDaysRecent` (`SponsorSummary`, key set asserted like the

@@ -2,6 +2,7 @@ import Link from "next/link"
 import { redirect } from "next/navigation"
 import { auth } from "@clerk/nextjs/server"
 import { AppHeader } from "@/components/app-header"
+import { Sky } from "@/components/sky"
 import { Button } from "@/components/ui/button"
 import { getOrCreateUser } from "@/lib/auth/getOrCreateUser"
 import { acceptInvite } from "@/lib/buddies"
@@ -68,15 +69,16 @@ export default async function JoinPage({
   const message = result.ok ? null : MESSAGES[result.reason] ?? MESSAGES.not_found
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-svh bg-background">
       <AppHeader currentPage="buddies" />
-      <main className="container mx-auto max-w-2xl px-4 py-16">
+      <main>
+        <Sky>
         {result.ok ? (
           <>
-            <h1 className="text-3xl font-semibold tracking-tight">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
               {result.role === "sponsor" ? "You are their sponsor" : "You are following them"}
             </h1>
-            <p className="mt-3 max-w-[58ch] text-muted-foreground">
+            <p className="mt-4 max-w-[52ch] text-lg">
               {result.role === "sponsor"
                 ? "You can see how many days they have been smoke-free, their milestones, and when they last slipped. If they tap “I'm struggling”, you will see it on your buddies page."
                 : "You can see how many days they have been smoke-free and how many milestones they have reached."}{" "}
@@ -86,14 +88,15 @@ export default async function JoinPage({
           </>
         ) : (
           <>
-            <h1 className="text-3xl font-semibold tracking-tight">{message!.title}</h1>
-            <p className="mt-3 max-w-[58ch] text-muted-foreground">{message!.body}</p>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{message!.title}</h1>
+            <p className="mt-4 max-w-[52ch] text-lg">{message!.body}</p>
           </>
         )}
 
-        <Button asChild size="lg" className="mt-8">
+        <Button asChild size="lg" variant="sky" className="mt-8">
           <Link href="/buddies">Go to buddies</Link>
         </Button>
+        </Sky>
       </main>
     </div>
   )
