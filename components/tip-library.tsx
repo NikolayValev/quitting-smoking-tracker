@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 import { TipCategory } from "@/components/tip-category"
 import { wellnessTips, type WellnessTip } from "@/lib/data/wellness-tips"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -24,9 +25,9 @@ export function TipLibrary({ tips = wellnessTips }: { tips?: WellnessTip[] }) {
               <TipCategory category={selectedTip.category} />
               <CardTitle className="text-2xl">{selectedTip.title}</CardTitle>
             </div>
-            <button onClick={() => setSelectedTip(null)} className="text-sm text-primary hover:underline">
+            <Button variant="ghost" size="sm" onClick={() => setSelectedTip(null)}>
               Back
-            </button>
+            </Button>
           </div>
         </CardHeader>
         <CardContent>
@@ -39,14 +40,13 @@ export function TipLibrary({ tips = wellnessTips }: { tips?: WellnessTip[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Wellness Tip Library</CardTitle>
-        <CardDescription>Explore helpful tips to support your quit</CardDescription>
+        <CardTitle>All the tips</CardTitle>
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="all" className="w-full">
           <TabsList className="flex w-full overflow-x-auto h-auto [&::-webkit-scrollbar]:hidden">
             {categories.map((category) => (
-              <TabsTrigger key={category} value={category} className="text-xs flex-none">
+              <TabsTrigger key={category} value={category} className="h-11 flex-none px-4">
                 {getCategoryLabel(category)}
               </TabsTrigger>
             ))}
@@ -60,12 +60,12 @@ export function TipLibrary({ tips = wellnessTips }: { tips?: WellnessTip[] }) {
                   <button
                     key={tip.id}
                     onClick={() => setSelectedTip(tip)}
-                    className="w-full p-4 rounded-lg border hover:bg-muted/50 transition-colors text-left group"
+                    className="group w-full rounded-xl bg-background p-4 text-left transition-colors hover:bg-accent"
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-col items-start gap-2">
                       <TipCategory category={tip.category} />
                       <div className="flex-1">
-                        <h3 className="font-semibold group-hover:text-primary transition-colors">{tip.title}</h3>
+                        <h3 className="font-bold">{tip.title}</h3>
                         <p className="text-sm text-muted-foreground mt-1">{tip.description}</p>
                       </div>
                     </div>

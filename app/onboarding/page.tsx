@@ -14,7 +14,7 @@ export default async function OnboardingPage() {
   const settings = await getUserSettings(userId)
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-svh bg-background">
       <OnboardingFlow settings={settings} />
     </div>
   )

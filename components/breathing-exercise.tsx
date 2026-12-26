@@ -13,19 +13,17 @@ type BreathingPhase = "inhale" | "hold" | "exhale" | "rest"
  *
  * `scale` drives the ring, so the visual is the instruction — the circle is
  * wide open while holding a full breath and small at the bottom of an exhale,
- * and someone can follow it without reading a word.
+ * and someone can follow it without reading a word. It takes exactly as long
+ * to grow or shrink as the breath does, for the same reason.
  */
 const phaseConfig = {
-  inhale: { duration: 4, next: "hold" as const, label: "Breathe In", scale: "scale-100" },
+  inhale: { duration: 4, next: "hold" as const, label: "Breathe in", scale: "scale-100" },
   hold: { duration: 4, next: "exhale" as const, label: "Hold", scale: "scale-100" },
-  exhale: { duration: 6, next: "rest" as const, label: "Breathe Out", scale: "scale-[0.72]" },
+  exhale: { duration: 6, next: "rest" as const, label: "Breathe out", scale: "scale-[0.72]" },
   rest: { duration: 2, next: "inhale" as const, label: "Rest", scale: "scale-[0.72]" },
 }
 
 const TOTAL_CYCLES = 5
-
-const RADIUS = 116
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 export function BreathingExercise() {
   const [isActive, setIsActive] = useState(false)
@@ -84,131 +82,94 @@ export function BreathingExercise() {
   const current = phaseConfig[phase]
   const progress = ((current.duration - countdown) / current.duration) * 100
 
-  // Expanded while breathing in and holding, contracted on the way out. Only
-  // once running: at rest the ring sits open rather than shrunken, so the
-  // screen does not look mid-exercise before anyone has started.
-  const ringScale = isActive ? current.scale : "scale-100"
+  // Expanded while breathing in and holding, contracted on the way out. At
+  // rest it sits part open, so the first breath in has somewhere to grow to.
+  const scale = isActive ? current.scale : "scale-[0.86]"
 
   return (
-    <section className="rounded-2xl border border-border/60 bg-card px-6 py-10 sm:px-10">
-      <div className="flex flex-col items-center">
-        <h2 className="text-sm font-medium text-muted-foreground">Breathing Exercise</h2>
-        <p className="mt-1 max-w-[42ch] text-center text-sm text-muted-foreground">
-          Four in, four held, six out. Five rounds, about ninety seconds.
-        </p>
+    <section aria-labelledby="breathing-title" className="flex flex-col items-center text-center">
+      <h2 id="breathing-title" className="sr-only">
+        Breathing exercise
+      </h2>
+      <p className="max-w-[36ch]">
+        Four in, four held, six out. Five rounds, about ninety seconds.
+      </p>
 
-        <div className="relative mt-8 flex h-[280px] w-[280px] items-center justify-center">
-          {/* Soft halo. Purely atmospheric, so it is hidden from the reader
-              and does not move when motion is reduced. */}
-          <div
-            aria-hidden
-            className={cn(
-              "absolute inset-0 rounded-full bg-primary/10 blur-2xl transition-transform duration-[1200ms] ease-in-out motion-reduce:transition-none motion-reduce:scale-100",
-              ringScale,
-            )}
-          />
-
-          <svg
-            viewBox="0 0 280 280"
-            className="absolute inset-0 h-full w-full -rotate-90"
-            aria-hidden
-          >
-            <circle
-              cx="140"
-              cy="140"
-              r={RADIUS}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="text-border/70"
-            />
-            <circle
-              cx="140"
-              cy="140"
-              r={RADIUS}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4"
-              strokeLinecap="round"
-              strokeDasharray={CIRCUMFERENCE}
-              strokeDashoffset={CIRCUMFERENCE * (1 - progress / 100)}
-              className="text-primary transition-[stroke-dashoffset] duration-1000 ease-linear motion-reduce:transition-none"
-            />
-          </svg>
-
-          {/* The breathing body itself. */}
-          <div
-            className={cn(
-              "flex h-[208px] w-[208px] items-center justify-center rounded-full",
-              // Plain tints rather than an arbitrary radial-gradient value:
-              // the gradient silently produced no background at all, which is
-              // why the circle read as an empty outline.
-              "bg-primary/10 ring-1 ring-primary/25",
-              "transition-transform duration-[1200ms] ease-in-out motion-reduce:transition-none motion-reduce:scale-100",
-              ringScale,
-            )}
-            role="timer"
-            aria-live="polite"
-            aria-label={`${current.label}, ${countdown} seconds remaining`}
-          >
-            <div className="text-center">
-              <div className="text-6xl font-light tracking-tight">{countdown}</div>
-              <div className="mt-1 text-sm text-muted-foreground">{current.label}</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Rounds as dots: the shape of the progress is readable at a glance,
-            which a "Cycle 2 of 5" label is not when you are not reading. */}
+      <div className="relative mt-6 flex size-64 items-center justify-center sm:size-72">
+        {/* The sun, which is the breath. Only it scales; the words stay put. */}
         <div
-          className="mt-8 flex items-center gap-2"
-          role="progressbar"
-          aria-valuenow={Math.round(progress)}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`Round ${cycle + 1} of ${TOTAL_CYCLES}`}
+          aria-hidden
+          className={cn(
+            "absolute inset-0 rounded-full bg-dusk-sun/25 transition-transform ease-in-out motion-reduce:scale-100 motion-reduce:transition-none",
+            scale,
+          )}
+          style={{ transitionDuration: `${current.duration}s` }}
         >
-          {Array.from({ length: TOTAL_CYCLES }, (_, i) => (
-            <span
-              key={i}
-              className={cn(
-                "h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none",
-                i < cycle ? "w-6 bg-primary" : i === cycle && isActive ? "w-6 bg-primary/40" : "w-1.5 bg-border",
-              )}
-            />
-          ))}
+          <div className="absolute inset-[12%] rounded-full bg-dusk-sun" />
         </div>
 
-        <div className="mt-8 flex items-center gap-3">
-          {!isActive ? (
-            <Button onClick={handleStart} size="lg" className="gap-2" aria-label="Start breathing exercise">
-              <Play className="h-4 w-4" aria-hidden="true" />
-              Start
-            </Button>
-          ) : (
-            <Button
-              onClick={handlePause}
-              size="lg"
-              variant="outline"
-              className="gap-2"
-              aria-label="Pause breathing exercise"
-            >
-              <Pause className="h-4 w-4" aria-hidden="true" />
-              Pause
-            </Button>
-          )}
-          <Button
-            onClick={handleReset}
-            size="lg"
-            variant="ghost"
-            className="gap-2"
-            aria-label="Reset breathing exercise"
-          >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            Reset
-          </Button>
+        <div
+          className="relative text-dusk-ink"
+          role="timer"
+          aria-live="polite"
+          aria-label={`${current.label}, ${countdown} seconds remaining`}
+        >
+          <div className="text-7xl leading-none font-bold tracking-tight tabular-nums">
+            {countdown}
+          </div>
+          <div className="mt-1 text-lg font-semibold">{current.label}</div>
         </div>
       </div>
+
+      {/* Rounds as dots: the shape of the progress is readable at a glance,
+          which a "Cycle 2 of 5" label is not when you are not reading. */}
+      <div
+        className="mt-6 flex h-6 items-center gap-2 rounded-full bg-dusk-ink px-3"
+        role="progressbar"
+        aria-valuenow={Math.round(progress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`Round ${cycle + 1} of ${TOTAL_CYCLES}`}
+      >
+        {Array.from({ length: TOTAL_CYCLES }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "size-2 rounded-full transition-colors duration-500",
+              i < cycle ? "bg-dusk-sun" : i === cycle && isActive ? "bg-dusk-sun/70" : "bg-white/30",
+            )}
+          />
+        ))}
+      </div>
+
+      <div className="mt-6 flex items-center gap-3">
+        {!isActive ? (
+          <Button onClick={handleStart} size="lg" variant="sky" aria-label="Start breathing exercise">
+            <Play aria-hidden="true" />
+            Start
+          </Button>
+        ) : (
+          <Button onClick={handlePause} size="lg" variant="sky" aria-label="Pause breathing exercise">
+            <Pause aria-hidden="true" />
+            Pause
+          </Button>
+        )}
+        <Button
+          onClick={handleReset}
+          size="lg"
+          variant="sky-dark"
+          aria-label="Reset breathing exercise"
+        >
+          <RotateCcw aria-hidden="true" />
+          Reset
+        </Button>
+      </div>
+      <a
+        href="#plans"
+        className="mt-3 flex min-h-11 items-center rounded-full bg-dusk-ink px-5 font-semibold lg:hidden"
+      >
+        Pick a plan for right now
+      </a>
     </section>
   )
 }

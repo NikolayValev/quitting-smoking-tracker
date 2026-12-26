@@ -3,88 +3,112 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Updated to calming wellness color palette with earth tones */
+/* "Clear air": blue-tinted neutrals under an illustrated sky. The neutrals all
+   lean to the sky's hue; the sun is the one warm accent. The sky has its own
+   tokens because it is a picture with a day, a night and a dusk, not a surface. */
 :root {
-  --background: oklch(0.985 0.005 85);
-  --foreground: oklch(0.2 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0 0);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.28 0.065 250);
+  --card: oklch(0.972 0.012 240);
+  --card-foreground: oklch(0.28 0.065 250);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0 0);
-  --primary: oklch(0.4 0.08 155);
+  --popover-foreground: oklch(0.28 0.065 250);
+  --primary: oklch(0.46 0.125 250);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.94 0.005 70);
-  --secondary-foreground: oklch(0.2 0 0);
-  --muted: oklch(0.96 0.005 70);
-  --muted-foreground: oklch(0.5 0 0);
-  /* A hover surface, not a statement colour. The UI kit paints every hover
-     with this (hover:bg-accent), so a saturated hue here tints the whole app
-     on contact — it used to be a mid orange, at odds with the green brand and
-     with --sidebar-accent, which had the neutral it was supposed to match. */
-  --accent: oklch(0.945 0.006 155);
-  --accent-foreground: oklch(0.2 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --secondary: oklch(0.93 0.03 240);
+  --secondary-foreground: oklch(0.28 0.065 250);
+  --muted: oklch(0.955 0.018 240);
+  --muted-foreground: oklch(0.48 0.05 250);
+  /* A hover surface, not a statement colour: the UI kit paints every hover
+     with this, so anything saturated here tints the whole app on contact. */
+  --accent: oklch(0.945 0.022 240);
+  --accent-foreground: oklch(0.28 0.065 250);
+  --destructive: oklch(0.52 0.2 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9 0.005 70);
-  --input: oklch(0.9 0.005 70);
-  --ring: oklch(0.4 0.08 155);
-  --chart-1: oklch(0.646 0.222 41.116);
+  --border: oklch(0.89 0.025 240);
+  /* Darker than --border: a field's edge is how you find it, so it needs 3:1. */
+  --input: oklch(0.64 0.05 245);
+  --ring: oklch(0.46 0.125 250);
+  --chart-1: oklch(0.65 0.18 45);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0.005 85);
-  --sidebar-foreground: oklch(0.2 0 0);
-  --sidebar-primary: oklch(0.4 0.08 155);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.96 0.005 70);
-  --sidebar-accent-foreground: oklch(0.2 0 0);
-  --sidebar-border: oklch(0.9 0.005 70);
-  --sidebar-ring: oklch(0.4 0.08 155);
+  --radius: 1rem;
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* White text sits on sky-top and sky-mid only; both keep it at AA. */
+  --sky-top: oklch(0.46 0.125 250);
+  --sky-mid: oklch(0.53 0.12 247);
+  --sky-low: oklch(0.86 0.06 225);
+  --haze: oklch(0.93 0.012 235);
+  --sun: oklch(0.96 0.075 95);
+  --hill-far: oklch(0.75 0.065 225);
+  --hill-mid: oklch(0.6 0.075 190);
+  --hill-near: oklch(0.47 0.075 175);
+
+  /* The craving screen is always dusk, in both themes. */
+  --dusk-top: oklch(0.3 0.08 270);
+  --dusk-mid: oklch(0.42 0.1 295);
+  --dusk-pink: oklch(0.7 0.115 18);
+  --dusk-low: oklch(0.87 0.09 65);
+  --dusk-sun: oklch(0.93 0.06 80);
+  --dusk-ink: oklch(0.28 0.08 290);
+  --dusk-far: oklch(0.5 0.075 330);
+  --dusk-hill: oklch(0.38 0.08 300);
+  --dusk-near: oklch(0.3 0.08 270);
 }
 
 .dark {
-  --background: oklch(0.2 0 0);
-  --foreground: oklch(0.985 0.005 85);
-  --card: oklch(0.25 0 0);
-  --card-foreground: oklch(0.985 0.005 85);
-  --popover: oklch(0.25 0 0);
-  --popover-foreground: oklch(0.985 0.005 85);
-  /* Lifted from 0.5/0.08, which sat only 3.15:1 against this background and so
-     read as a murky olive rather than a button. This is the brightest step that
-     still keeps white label text at 4.60:1, i.e. AA for normal text; going
-     brighter looks better and fails it (0.58 -> 4.06:1). */
-  --primary: oklch(0.55 0.1 155);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.28 0.005 155);
-  --secondary-foreground: oklch(0.985 0.005 85);
-  --muted: oklch(0.28 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.29 0.008 155);
-  --accent-foreground: oklch(0.985 0.005 85);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.3 0 0);
-  --input: oklch(0.3 0 0);
-  --ring: oklch(0.55 0.1 155);
-  --chart-1: oklch(0.488 0.243 264.376);
+  --background: oklch(0.2 0.035 255);
+  --foreground: oklch(0.96 0.01 240);
+  --card: oklch(0.25 0.04 255);
+  --card-foreground: oklch(0.96 0.01 240);
+  --popover: oklch(0.25 0.04 255);
+  --popover-foreground: oklch(0.96 0.01 240);
+  /* Light with dark labels, rather than a dimmed blue with white ones: it has
+     to work as link text on the page as well as a button fill. */
+  --primary: oklch(0.8 0.09 235);
+  --primary-foreground: oklch(0.2 0.05 255);
+  --secondary: oklch(0.32 0.05 255);
+  --secondary-foreground: oklch(0.96 0.01 240);
+  --muted: oklch(0.28 0.04 255);
+  --muted-foreground: oklch(0.76 0.03 245);
+  --accent: oklch(0.32 0.05 255);
+  --accent-foreground: oklch(0.96 0.01 240);
+  /* Bright enough to read as text on the page; its label is dark to match. */
+  --destructive: oklch(0.74 0.14 22);
+  --destructive-foreground: oklch(0.2 0.05 20);
+  --border: oklch(0.35 0.04 255);
+  --input: oklch(0.55 0.05 250);
+  --ring: oklch(0.8 0.09 235);
+  --chart-1: oklch(0.76 0.15 55);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.22 0 0);
-  --sidebar-foreground: oklch(0.985 0.005 85);
-  --sidebar-primary: oklch(0.5 0.08 155);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.28 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0.005 85);
-  --sidebar-border: oklch(0.3 0 0);
-  --sidebar-ring: oklch(0.5 0.08 155);
+
+  --sky-top: oklch(0.25 0.06 262);
+  --sky-mid: oklch(0.32 0.075 258);
+  --sky-low: oklch(0.5 0.08 245);
+  --haze: oklch(0.52 0.03 250);
+  --sun: oklch(0.93 0.025 240);
+  --hill-far: oklch(0.4 0.06 245);
+  --hill-mid: oklch(0.32 0.05 225);
+  --hill-near: oklch(0.26 0.04 215);
+  --dusk-pink: oklch(0.62 0.115 15);
+  --dusk-low: oklch(0.78 0.1 60);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -110,6 +134,16 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-sun: var(--sun);
+  --color-sky-top: var(--sky-top);
+  --color-sky-mid: var(--sky-mid);
+  --color-dusk-top: var(--dusk-top);
+  --color-dusk-sun: var(--dusk-sun);
+  --color-dusk-ink: var(--dusk-ink);
+  /* One step up from Tailwind's defaults. This app is read on a phone, often
+     by someone having a bad time; 12px captions were hard work. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -141,4 +175,61 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Tabbing to a field scrolls it clear of the sticky header and tab bar. */
+  html {
+    scroll-padding-block: 5rem;
+  }
+  @media (width < 40rem) {
+    html:has([data-tab-bar]) {
+      scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Room for the phone tab bar, which is fixed over the page. */
+  @media (width < 40rem) {
+    body:has([data-tab-bar]) {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* The page's column. Header, sky and content all use it, so they share edges. */
+@utility shell {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* The plain part of the sky stretches with the content; the horizon is a fixed
+   strip at the foot, so text above it always sits on the darker blue. A short
+   sky sets --horizon to match its smaller foot padding. */
+@utility sky-day {
+  background: linear-gradient(
+    in oklab,
+    var(--sky-top),
+    var(--sky-mid) calc(100% - var(--horizon, 13rem)),
+    var(--sky-low) calc(100% - 4rem)
+  );
+}
+
+@utility sky-dusk {
+  background: linear-gradient(
+    in oklab,
+    var(--dusk-top),
+    var(--dusk-mid) calc(100% - 17rem),
+    var(--dusk-pink) calc(100% - 9.5rem),
+    var(--dusk-low) calc(100% - 4rem)
+  );
 }

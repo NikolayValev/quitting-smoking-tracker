@@ -24,7 +24,7 @@ export default async function AccountPage() {
   const name = [user?.firstName, user?.lastName].filter(Boolean).join(" ") || null
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-svh bg-background">
       <AppHeader currentPage="account" />
       <AccountView
         name={name}

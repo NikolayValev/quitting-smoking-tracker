@@ -2,6 +2,8 @@ import { BreathingExercise } from "@/components/breathing-exercise"
 import { UrgeResistance } from "@/components/urge-resistance"
 import { TipLibrary } from "@/components/tip-library"
 import { RelaxationPreview } from "@/components/relaxation-preview"
+import { Ground, Sky } from "@/components/sky"
+import { Button } from "@/components/ui/button"
 import { DailyTip } from "@/components/daily-tip"
 import { MotivationalHero } from "@/components/motivational-hero"
 import { QuitSupport } from "@/components/quit-support"
@@ -40,74 +42,71 @@ export function WellnessView({
   const substances = tracked(quitting)
   const both = substances.length > 1
   return (
-    <main className="container mx-auto max-w-3xl px-4 py-12 sm:py-16">
-      {/* The most useful sentence on the screen, and previously buried in the
-          tip library: a craving is survivable and short. */}
-      <section>
-        <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          {/* Five minutes is the nicotine figure. Cannabis cravings are not
-              timed that precisely, so that headline says only what is known. */}
-          {quitting === "cigarettes"
-            ? "A craving passes in about five minutes."
-            : "A craving rises, peaks and passes."}
-        </h1>
-        <p className="mt-4 max-w-[58ch] text-lg text-muted-foreground">
-          Here is something to do with them.
-        </p>
-      </section>
-
-      <div className="mt-10">
-        <BreathingExercise />
-      </div>
-
-      <section className="mt-14">
-        <h2 className="text-sm font-medium text-muted-foreground">When does it usually hit?</h2>
-        {substances.map((substance) => (
-          <div key={substance} className="mt-4">
-            {both && (
-              <h3 className="mb-3 mt-8 text-base font-medium tracking-tight first:mt-0">
-                {SUBSTANCE_COPY[substance].name}
-              </h3>
-            )}
-            <UrgeResistance substance={substance} initialStrategy={openPlan} />
+    <main>
+      <Sky time="dusk" className="[&>.shell]:pb-20">
+        <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-2">
+          {/* The most useful sentence on the screen, and previously buried in
+              the tip library: a craving is survivable and short. */}
+          <div className="text-center lg:text-left">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+              {/* Five minutes is the nicotine figure. Cannabis cravings are not
+                  timed that precisely, so that headline says only what is known. */}
+              {quitting === "cigarettes"
+                ? "A craving passes in about five minutes."
+                : "A craving rises, peaks and passes."}
+            </h1>
+            <p className="mt-4 hidden text-lg lg:block">
+              Breathe through it here, or pick a plan for the moment you are in.
+            </p>
+            <Button asChild size="lg" variant="sky" className="mt-6 hidden lg:inline-flex">
+              <a href="#plans">Pick a plan</a>
+            </Button>
           </div>
+          <BreathingExercise />
+        </div>
+      </Sky>
+
+      <Ground className="space-y-16">
+        <section id="plans" className="scroll-mt-20">
+          <h2 className="text-2xl font-bold tracking-tight">When does it usually hit?</h2>
+          {substances.map((substance) => (
+            <div key={substance} className="mt-5">
+              {both && (
+                <h3 className="mt-8 mb-3 text-lg font-bold">{SUBSTANCE_COPY[substance].name}</h3>
+              )}
+              <UrgeResistance substance={substance} initialStrategy={openPlan} />
+            </div>
+          ))}
+        </section>
+
+        {substances.map((substance) => (
+          <QuitSupport key={substance} substance={substance} named={both} />
         ))}
-      </section>
 
-      {substances.map((substance) => (
-        <div key={substance} className="mt-14">
-          <QuitSupport substance={substance} named={both} />
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight">Longer sessions</h2>
+          <div className="mt-5">
+            <RelaxationPreview />
+          </div>
+        </section>
+
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+          <DailyTip tip={tip} />
+          <MotivationalHero quote={quote} />
         </div>
-      ))}
 
-      <section className="mt-14">
-        <h2 className="text-sm font-medium text-muted-foreground">Longer sessions</h2>
-        <div className="mt-4">
-          <RelaxationPreview />
-        </div>
-      </section>
-
-      <section className="mt-14 border-t border-border/60 pt-10">
-        <DailyTip tip={tip} />
-      </section>
-
-      <section className="mt-12">
-        <MotivationalHero quote={quote} />
-      </section>
-
-      <section className="mt-12 border-t border-border/60 pt-8">
         {/* Closed by default: useful to browse, useless to wade through when a
             craving is the reason you opened the app. */}
-        <details className="group">
-          <summary className="cursor-pointer list-none text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+        <details className="group border-t border-border pt-4">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center font-semibold text-primary [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Read all the tips</span>
             <span className="hidden group-open:inline">Hide the tips</span>
           </summary>
-          <div className="mt-6">
+          <div className="mt-4">
             <TipLibrary tips={tipsFor(quitting)} />
           </div>
         </details>
-      </section>
+      </Ground>
     </main>
   )
 }

@@ -113,7 +113,7 @@ export default async function BuddiesPage() {
   )
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-svh bg-background">
       <AppHeader currentPage="buddies" />
       <BuddiesView buddies={buddies} supporting={supporting} cheers={cheers} />
     </div>

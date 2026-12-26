@@ -1,6 +1,7 @@
 "use client"
 
 import { useId, useState, useSyncExternalStore } from "react"
+import { SettingsGroup } from "@/components/settings-group"
 import { Switch } from "@/components/ui/switch"
 import { setCheckinReminder } from "@/app/notifications/actions"
 import { VAPID_PUBLIC_KEY, noSubscribe, readPushEnvironment, subscribeThisDevice } from "@/lib/push-client"
@@ -64,18 +65,16 @@ export function CheckinReminder({ enabled }: { enabled: boolean }) {
           : null)
 
   return (
-    <section className="mt-10 border-t border-border/60 pt-8">
-      <h2 className="text-sm font-medium text-muted-foreground">Reminders</h2>
-
+    <SettingsGroup title="Reminders">
       {blocked ? (
-        <p className="mt-2 max-w-[58ch] text-sm text-muted-foreground">{blocked}</p>
+        <p className="max-w-[58ch] text-muted-foreground">{blocked}</p>
       ) : (
-        <div className="mt-4 flex items-start justify-between gap-6">
+        <div className="flex items-start justify-between gap-6">
           <div>
-            <p id={labelId} className="text-sm font-medium">
+            <p id={labelId} className="font-semibold">
               Daily check-in reminder
             </p>
-            <p className="mt-1 max-w-[52ch] text-sm text-muted-foreground">
+            <p className="mt-1 max-w-[52ch] text-muted-foreground">
               Once a day, around 7pm UK time, and only if you have not checked in yet. Never
               overnight where you are. The notification says only that it is time to check in.
             </p>
@@ -95,6 +94,6 @@ export function CheckinReminder({ enabled }: { enabled: boolean }) {
           {error}
         </p>
       )}
-    </section>
+    </SettingsGroup>
   )
 }

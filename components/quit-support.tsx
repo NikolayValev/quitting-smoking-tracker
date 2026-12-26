@@ -1,7 +1,7 @@
 import { cannabisSupport } from "@/lib/data/cannabis"
 import type { Substance } from "@/lib/substances"
 
-const outbound = "font-medium text-foreground underline-offset-4 hover:underline"
+const outbound = "font-semibold text-primary underline underline-offset-4"
 
 /**
  * The help that measurably changes outcomes, which a tracker on its own is not.
@@ -36,21 +36,21 @@ export function QuitSupport({
   const options = substance === "cannabis" ? cannabisSupport : OPTIONS
   return (
     <section>
-      <h2 className="text-sm font-medium text-muted-foreground">
+      <h2 className="text-2xl font-bold tracking-tight">
         {named
           ? `Help with stopping ${substance === "cannabis" ? "cannabis" : "smoking"}`
           : "Help that improves your odds"}
       </h2>
-      <ul className="mt-4 divide-y divide-border/60 border-y border-border/60">
+      <ul className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-3">
         {options.map((option) => (
-          <li key={option.title} className="py-4">
-            <h3 className="font-medium tracking-tight">{option.title}</h3>
-            <p className="mt-1 max-w-[62ch] text-sm text-muted-foreground">{option.body}</p>
+          <li key={option.title}>
+            <h3 className="text-lg font-bold tracking-tight">{option.title}</h3>
+            <p className="mt-1 max-w-[62ch] text-muted-foreground">{option.body}</p>
           </li>
         ))}
       </ul>
       {substance === "cannabis" ? (
-        <p className="mt-4 text-sm text-muted-foreground">
+        <p className="mt-6 text-muted-foreground">
           US: the SAMHSA National Helpline,{" "}
           <a href="tel:18006624357" className={outbound}>
             1-800-662-4357
@@ -71,7 +71,7 @@ export function QuitSupport({
           . Elsewhere, your health service will have its own.
         </p>
       ) : (
-        <p className="mt-4 text-sm text-muted-foreground">
+        <p className="mt-6 text-muted-foreground">
           US: call{" "}
           <a href="tel:18007848669" className={outbound}>
             1-800-QUIT-NOW

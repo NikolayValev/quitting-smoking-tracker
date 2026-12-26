@@ -54,7 +54,7 @@ export function CravingRecord({
 
   if (recorded) {
     return (
-      <div className="mt-8 border-t border-border/60 pt-6" role="status">
+      <div className="mt-8 border-t border-border pt-6" role="status">
         {recorded === "passed" ? (
           <p className="text-sm">
             Recorded. Patterns build up on your{" "}
@@ -74,13 +74,13 @@ export function CravingRecord({
   }
 
   return (
-    <div className="mt-8 border-t border-border/60 pt-6">
-      <h3 className="text-sm font-medium">Record this craving</h3>
+    <div className="mt-8 border-t border-border pt-6">
+      <h3 className="text-lg font-bold tracking-tight">Record this craving</h3>
       <p className="mt-1 max-w-[58ch] text-sm text-muted-foreground">
         Over a few weeks, these show which moments are hardest. Only you see them.
       </p>
 
-      <p id="craving-strength" className="mt-5 text-sm text-muted-foreground">
+      <p id="craving-strength" className="mt-5 font-semibold">
         How strong was it?
       </p>
       {/* Shrink-wrapped so the end labels sit under the end buttons. */}
@@ -93,10 +93,10 @@ export function CravingRecord({
               role="radio"
               aria-checked={strength === value}
               onClick={() => setStrength(value)}
-              className={`h-11 w-11 rounded-lg border text-sm font-medium tabular-nums transition-colors ${
+              className={`size-12 rounded-xl border text-lg font-bold tabular-nums transition-colors ${
                 strength === value
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border/60 hover:border-border hover:bg-muted/40"
+                  : "border-input bg-background hover:bg-accent"
               }`}
             >
               {value}

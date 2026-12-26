@@ -1,12 +1,14 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { GeistSans } from "geist/font/sans"
+import { Figtree } from "next/font/google"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import { PostHogProvider } from "@/components/posthog-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ClerkThemeProvider } from "@/components/clerk-theme-provider"
 import "./globals.css"
+
+const figtree = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-figtree" })
 
 export const metadata: Metadata = {
   // Social crawlers need absolute image URLs; without this the og:image
@@ -55,9 +57,12 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
+  // Lets the tab bar reach the bottom edge; it pads itself by the safe area.
+  viewportFit: "cover" as const,
+  // Matches the header, which is the top of the sky.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#0d5899" },
+    { media: "(prefers-color-scheme: dark)", color: "#11203e" },
   ],
 }
 
@@ -69,7 +74,7 @@ export default function RootLayout({
   return (
     // suppressHydrationWarning: next-themes sets the class on <html> before
     // React hydrates, so the server and client markup deliberately differ.
-    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${figtree.variable} ${GeistMono.variable}`}>
       <body className={`font-sans antialiased`}>
         <ThemeProvider
           attribute="class"

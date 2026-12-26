@@ -1,6 +1,6 @@
 "use client"
 
-import { Area, AreaChart, CartesianGrid, ReferenceDot, XAxis, YAxis } from "recharts"
+import { Area, AreaChart, CartesianGrid, ReferenceDot, ReferenceLine, XAxis, YAxis } from "recharts"
 import {
   ChartContainer,
   ChartLegend,
@@ -69,8 +69,15 @@ export function JourneyChart({
   /** The label on the first day of the current streak. */
   quitLabel?: string
 }) {
+  // Towards the right-hand edge there is no room after the line, so the label
+  // goes before it.
+  const times = data.map((d) => d.t)
+  const start = Math.min(...times)
+  const span = Math.max(...times) - start
+  const labelLeft = quitAt !== null && span > 0 && (quitAt - start) / span > 0.55
+
   return (
-    <ChartContainer config={config} className="aspect-auto h-[240px] w-full">
+    <ChartContainer config={config} className="aspect-auto h-[260px] w-full">
       <AreaChart data={data} margin={{ top: 20, right: 12, bottom: 0, left: -20 }}>
         <defs>
           {series.map((key) => (
@@ -121,7 +128,7 @@ export function JourneyChart({
             dataKey={key}
             type="monotone"
             stroke={`var(--color-${key})`}
-            strokeWidth={2}
+            strokeWidth={3}
             fill={`url(#journeyFill-${key})`}
             // A day that did not record this substance is a gap in its
             // line, not a zero.
@@ -130,21 +137,31 @@ export function JourneyChart({
           />
         ))}
 
+        {/* The label hangs from the top of a line rather than sitting on the
+            dot, where the falling curve ran through it. */}
+        {quitAt !== null && (
+          <ReferenceLine
+            x={quitAt}
+            stroke="var(--foreground)"
+            strokeDasharray="3 4"
+            strokeOpacity={0.5}
+            label={{
+              value: quitLabel,
+              position: labelLeft ? "insideTopRight" : "insideTopLeft",
+              offset: 8,
+              className: "fill-foreground text-sm font-semibold",
+            }}
+          />
+        )}
         {quitAt !== null && (
           <ReferenceDot
             x={quitAt}
             y={0}
-            r={4}
+            r={6}
             fill={`var(--color-${series[0]})`}
             stroke="var(--background)"
             strokeWidth={2}
             isFront
-            label={{
-              value: quitLabel,
-              position: "top",
-              offset: 14,
-              className: "fill-muted-foreground text-[11px]",
-            }}
           />
         )}
       </AreaChart>

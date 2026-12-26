@@ -40,11 +40,17 @@ export function ClerkThemeProvider({ children }: { children: React.ReactNode }) 
       }}
       appearance={{
         ...(isDark ? { baseTheme: dark } : {}),
+        variables: {
+          // Clerk parses these itself, so they are hex copies of --primary.
+          colorPrimary: isDark ? "#83c8ed" : "#0d5899",
+          borderRadius: "0.75rem",
+          fontFamily: "var(--font-figtree), system-ui, sans-serif",
+        },
         layout: {
           // Overrides the logo uploaded in the Clerk dashboard, which can only
           // be one file and so cannot suit both card colours. The lockup is
           // monochrome, so a recoloured copy serves the dark card.
-          logoImageUrl: isDark ? "/logo-lockup-cream.png" : "/logo-lockup-green.png",
+          logoImageUrl: isDark ? "/logo-lockup-white.png" : "/logo-lockup-navy.png",
         },
       }}
     >

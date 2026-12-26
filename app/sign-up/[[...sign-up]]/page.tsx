@@ -1,9 +1,10 @@
+import { SkyScreen } from "@/components/sky"
 import { SignUp } from '@clerk/nextjs';
 
 export default function SignUpPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center">
+    <SkyScreen>
       <SignUp />
-    </div>
+    </SkyScreen>
   );
 }

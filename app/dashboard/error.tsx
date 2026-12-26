@@ -1,5 +1,6 @@
 "use client"
 
+import { SkyScreen } from "@/components/sky"
 import { useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -17,12 +18,12 @@ export default function DashboardError({
   }, [error])
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6">
-      <Card className="w-full max-w-md">
+    <SkyScreen>
+      <Card className="bg-background w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle>Dashboard Error</CardTitle>
+          <CardTitle>Today did not load</CardTitle>
           <CardDescription>
-            We couldn&apos;t load your dashboard. This may be a session issue.
+            We couldn&apos;t load your progress. This may be a session issue.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
@@ -34,6 +35,6 @@ export default function DashboardError({
           </Button>
         </CardContent>
       </Card>
-    </div>
+    </SkyScreen>
   )
 }

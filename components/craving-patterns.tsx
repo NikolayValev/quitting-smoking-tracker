@@ -30,8 +30,8 @@ export function CravingPatterns({
 }) {
   const gaveIn = substance === "cannabis" ? "used" : "smoked"
   return (
-    <section className="mt-12">
-      <h2 className="text-sm font-medium text-muted-foreground">
+    <section>
+      <h2 className="text-2xl font-bold tracking-tight">
         {named
           ? `${substance === "cannabis" ? "Cannabis" : "Cigarette"} cravings, last 30 days`
           : "Cravings, last 30 days"}
@@ -41,34 +41,34 @@ export function CravingPatterns({
         <p className="mt-3 max-w-[58ch] text-sm text-muted-foreground">
           None recorded. When one hits, open{" "}
           <Link href="/wellness" className="font-medium text-foreground underline underline-offset-4">
-            Wellness
+            Craving
           </Link>
           , pick the moment, and record it at the end. After a few, this shows which
           moments are hardest.
         </p>
       ) : (
         <>
-          <dl className="mt-4 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
+          <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6">
             <div>
               <dt className="text-sm text-muted-foreground">Recorded</dt>
-              <dd className="mt-1 text-base font-medium tabular-nums">{summary.total}</dd>
+              <dd className="mt-1 text-2xl font-bold tracking-tight tabular-nums">{summary.total}</dd>
             </div>
             <div>
               <dt className="text-sm text-muted-foreground">Passed</dt>
-              <dd className="mt-1 text-base font-medium tabular-nums">
+              <dd className="mt-1 text-2xl font-bold tracking-tight tabular-nums">
                 {summary.passed}
                 <span className="font-normal text-muted-foreground"> of {summary.total}</span>
               </dd>
             </div>
             <div>
               <dt className="text-sm text-muted-foreground">Hardest</dt>
-              <dd className="mt-1 text-base font-medium">
+              <dd className="mt-1 text-2xl font-bold tracking-tight">
                 {summary.busiest ? PERIOD[summary.busiest] : "No one time"}
               </dd>
             </div>
           </dl>
 
-          <ol className="mt-6 divide-y divide-border/60 border-y border-border/60">
+          <ol className="mt-6 divide-y divide-border border-y border-border">
             {summary.triggers.map(({ trigger, count, passed }) => (
               <li key={trigger} className="flex items-baseline justify-between gap-4 py-3">
                 <span className="text-sm font-medium">{triggerLabel(trigger)}</span>

@@ -44,15 +44,15 @@ export default async function DemoPage() {
   const peak = Math.max(...logs.map((l) => l.cigarettes));
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-20 border-b border-border/60 bg-background/85 backdrop-blur-md">
-        <div className="container mx-auto flex h-14 items-center justify-between px-4">
+    <div className="min-h-svh bg-background">
+      <header className="sticky top-0 z-20 bg-sky-top">
+        <div className="shell flex h-16 items-center justify-between [--ring:white]">
           <div className="flex items-center gap-2">
             <Logo />
-            <Badge variant="secondary" className="font-normal">Demo</Badge>
+            <Badge variant="secondary" className="bg-white/20 text-white">Demo</Badge>
           </div>
-          <Button asChild size="sm">
-            <Link href="/sign-in">Save my progress</Link>
+          <Button asChild size="sm" variant="sky">
+            <Link href="/sign-in">Sign in</Link>
           </Button>
         </div>
       </header>
@@ -61,8 +61,8 @@ export default async function DemoPage() {
         entries={entries}
         intro={`A sample journey from ${peak} a day down to none. Sign in to track your own.`}
       >
-        <section className="mt-14 border-t border-border/60 pt-10">
-          <h2 className="text-xl font-semibold tracking-tight">Start your own</h2>
+        <section className="mt-14 border-t border-border pt-10">
+          <h2 className="text-2xl font-bold tracking-tight">Start your own</h2>
           <p className="mt-2 max-w-[58ch] text-muted-foreground">
             Log a check-in a day, watch the line come down, and keep the streak.
           </p>

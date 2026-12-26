@@ -1,5 +1,6 @@
 "use client"
 
+import { SkyScreen } from "@/components/sky"
 import { useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -16,21 +17,21 @@ export default function WellnessError({
   }, [error])
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6">
-      <Card className="w-full max-w-md">
+    <SkyScreen>
+      <Card className="bg-background w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle>Wellness Center Error</CardTitle>
-          <CardDescription>We couldn&apos;t load the wellness tools. Please try again.</CardDescription>
+          <CardTitle>This page did not load</CardTitle>
+          <CardDescription>We couldn&apos;t load the craving tools. Please try again.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <Button onClick={reset} className="w-full">
             Try again
           </Button>
           <Button variant="outline" className="w-full" asChild>
-            <a href="/dashboard">Back to dashboard</a>
+            <a href="/dashboard">Back to Today</a>
           </Button>
         </CardContent>
       </Card>
-    </div>
+    </SkyScreen>
   )
 }
